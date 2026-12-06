@@ -127,7 +127,7 @@ Formato del file: indentazione di 2 spazi, ingredienti e categorie su una riga c
   Bethesda e resta solo lì (uso privato). La mascotte qui è il cuoco originale `img/cuoco.svg`, in testata e
   nella "Dispensa vuota": porta un elmo da armatura atomica disegnato da zero sul modello del **T-60 della
   Confraternita d'Acciaio** (riferimento: foto del T-60 sul wiki di Fallout su Fandom). Tratti da mantenere: fronte
-  "arrabbiata" a M, cresta centrale, oculari gialli inclinati, muso con filtro tondo a raggi, scanalature a V
+  "arrabbiata" a M, cresta centrale, mandibola larga e squadrata (quasi quanto la fronte, non a punta), oculari gialli inclinati, muso con filtro tondo a raggi, scanalature a V
   sulle guance, lampada sul lato destro, tubi corrugati verso le spalle, collare. **Senza lo stemma** della
   Confraternita (marchio Bethesda). Il cappello da chef sta sopra l'elmo.
 - **Telefono prima di tutto** (~375 px): tutto compatto in verticale per vedere più cose senza scorrere.
@@ -160,3 +160,4 @@ fuori dai motori di ricerca. Niente dati personali nelle ricette.
 - 2026-12-06 — Il cuoco porta un elmo da armatura atomica (stile Confraternita, senza stemma), cappello da
   chef sopra; oculari che si illuminano.
 - 2026-12-06 — Elmo ridisegnato sul modello del T-60 della Confraternita (la prima versione non convinceva).
+- 2026-12-06 — Elmo: mandibola e muso più larghi e squadrati, tubi che scendono verso le spalle.

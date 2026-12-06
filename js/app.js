@@ -109,7 +109,7 @@ function disegnaElenco() {
   conteggio.textContent = elenco.length === 1 ? '1 ricetta' : `${elenco.length} ricette`;
   griglia.innerHTML = elenco.length
     ? elenco.map((r) => scheda(r, p)).join('')
-    : `<div class="vuoto"><img class="cuoco-piccolo" src="img/cuoco.svg?v=3" alt=""><p class="vuoto-titolo">Dispensa vuota</p><p>Nessuna ricetta con questi filtri.</p></div>`;
+    : `<div class="vuoto"><img class="cuoco-piccolo" src="img/cuoco.svg?v=4" alt=""><p class="vuoto-titolo">Dispensa vuota</p><p>Nessuna ricetta con questi filtri.</p></div>`;
 }
 
 function vistaHome() {

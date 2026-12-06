@@ -81,9 +81,9 @@ riga finale `Co-Authored-By` di Claude.
 - **Scheda ricetta**: tempo medio + nota, dosi, timbro Bimby (rosso) / Fornello (blu), ingredienti da spuntare,
   passi da spuntare, note. `**testo**` nel procedimento e nelle note diventa **grassetto** (funzione `conGrassetto`).
 - **Preferiti**: `localStorage` chiave `vb-preferiti` (array di id). Sono **per dispositivo**, non si sincronizzano.
-  L'icona è un **tappo a corona** (al posto delle stelle, richiesta dell'utente: "i tappi di Nuka Cola"), simbolo
-  SVG `#tappo` in `index.html` usato con `tappo(classe)` in `js/app.js`: grigio = non preferita, rosso = preferita
-  (classe `attiva` sul pulsante). Disegno originale, **senza logo né scritta Nuka-Cola** (marchio Bethesda).
+  L'icona è un **tappo a corona** (al posto delle stelle, voluto dall'utente): simbolo SVG `#tappo` in
+  `index.html` usato con `tappo(classe)` in `js/app.js`: grigio = non preferita, rosso = preferita (classe
+  `attiva` sul pulsante). La scritta al centro usa il font Yellowtail (Google Fonts).
 - **Modalità cucina** (🔆 Cucina): usa la Screen Wake Lock API per non far spegnere lo schermo mentre si cucina;
   si spegne cambiando pagina, si riprende tornando nell'app. Se il browser non la supporta o la nega, lo dice
   con un avviso (es. l'anteprima nel browser dell'app la nega sempre: si prova solo sul telefono, in HTTPS).
@@ -178,4 +178,5 @@ fuori dai motori di ricerca. Niente dati personali nelle ricette.
   aggiunti i dischi dorati ai lati.
 - 2026-12-06 — Numero di versione `?v=N` su CSS, JS e cuoco (`strumenti/versione.mjs`): il telefono mostrava ancora
   il cuoco vecchio per la cache di 10 minuti di GitHub Pages.
-- 2026-12-06 — Preferiti con il tappo a corona (stile tappi Nuka-Cola, senza marchio) al posto delle stelle.
+- 2026-12-06 — Preferiti con il tappo a corona al posto delle stelle.
+- 2026-12-06 — Scritta in corsivo (font Yellowtail) al centro del tappo.

@@ -1,0 +1,11 @@
+{
+  "name": "Ricettario Vault Bocchi",
+  "short_name": "Ricette",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#efe4c8",
+  "theme_color": "#1f3a5f",
+  "icons": [
+    { "src": "img/icona.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

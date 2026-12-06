@@ -1,0 +1,443 @@
+/* Ricettario Vault Bocchi: manifesto retro anni '30 */
+
+:root {
+  --fondo: #efe4c8;
+  --fondo-2: #e6d6b0;
+  --scheda: #f7efd9;
+  --inchiostro: #1b2a3a;
+  --tenue: #5b5446;
+  --blu: #1f3a5f;
+  --blu-2: #2f5d8a;
+  --giallo: #f2c14e;
+  --rosso: #c0412a;
+  --bordo: #1b2a3a;
+  --ombra: 5px 5px 0 var(--inchiostro);
+  --titoli: 'Limelight', 'Georgia', serif;
+  --etichette: 'Oswald', 'Arial Narrow', sans-serif;
+  --testo: 'Courier Prime', 'Courier New', monospace;
+  --raggio: 4px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fondo);
+  /* grana della carta */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--inchiostro);
+  font-family: var(--testo);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a { color: var(--blu-2); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible { outline: 3px dashed var(--rosso); outline-offset: 3px; }
+
+/* ---------- testata ---------- */
+.testata {
+  position: relative;
+  overflow: hidden;
+  background: var(--blu);
+  color: var(--giallo);
+  text-align: center;
+  padding: 2.6rem 1rem 2.2rem;
+  border-bottom: 6px double var(--giallo);
+}
+.raggi {
+  position: absolute;
+  left: 50%; top: 100%;
+  width: 260vmax; height: 260vmax;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(242, 193, 78, .13) 0deg 6deg, transparent 6deg 12deg);
+  pointer-events: none;
+}
+
+.marchio {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.marchio-sopra, .marchio-sotto {
+  font-family: var(--etichette);
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  font-size: .8rem;
+  color: #f7efd9;
+}
+.marchio-nome {
+  font-family: var(--titoli);
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  line-height: 1;
+  color: var(--giallo);
+  text-shadow: 3px 3px 0 var(--rosso), 6px 6px 0 #0f1f33;
+  padding: .15em 0 .2em;
+}
+
+
+/* ---------- struttura ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.6rem 1rem 3rem;
+}
+main:focus { outline: none; }
+
+.caricamento { text-align: center; font-style: italic; color: var(--tenue); }
+
+.piede {
+  text-align: center;
+  font-family: var(--etichette);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .72rem;
+  color: var(--tenue);
+  padding: 1rem;
+  border-top: 2px solid var(--bordo);
+}
+.piede p { margin: 0; }
+
+/* ---------- ricerca e filtri ---------- */
+.pannello-ricerca {
+  background: var(--scheda);
+  border: 2px solid var(--bordo);
+  box-shadow: var(--ombra);
+  border-radius: var(--raggio);
+  padding: 1rem;
+  display: grid;
+  gap: .9rem;
+}
+.campo-ricerca input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.05rem;
+  padding: .7rem .9rem;
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--fondo);
+  color: var(--inchiostro);
+}
+.campo-ricerca input::placeholder { color: var(--tenue); }
+
+.biglietti { display: flex; flex-wrap: wrap; gap: .5rem; }
+.biglietto {
+  position: relative;
+  background: var(--fondo-2);
+  border: 2px solid var(--bordo);
+  padding: .35rem .9rem;
+  font-family: var(--etichette);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .9rem;
+  /* bordi a biglietto con gli intagli laterali */
+  -webkit-mask: radial-gradient(circle .38rem at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle .38rem at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle .38rem at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle .38rem at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  padding-inline: 1.1rem;
+}
+.biglietto b { font-weight: 700; margin-left: .25rem; opacity: .7; }
+.biglietto.attivo { background: var(--blu); color: var(--giallo); }
+
+.interruttori { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.selettore { display: inline-flex; border: 2px solid var(--bordo); border-radius: var(--raggio); overflow: hidden; }
+.selettore button {
+  background: transparent; border: 0; padding: .4rem .75rem;
+  font-family: var(--etichette); text-transform: uppercase; letter-spacing: .05em; font-size: .85rem;
+}
+.selettore button + button { border-left: 2px solid var(--bordo); }
+.selettore button.attivo { background: var(--rosso); color: #f7efd9; }
+
+.leva {
+  background: transparent;
+  border: 2px solid var(--bordo);
+  border-radius: 999px;
+  padding: .35rem .85rem;
+  font-family: var(--etichette); text-transform: uppercase; letter-spacing: .05em; font-size: .85rem;
+}
+.leva.attivo { background: var(--giallo); color: var(--inchiostro); }
+.leva-caso { margin-left: auto; background: var(--blu); color: var(--giallo); border-color: var(--blu); }
+
+/* ---------- elenco ---------- */
+.intestazione-elenco {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  margin: 2rem 0 1rem;
+  border-bottom: 3px double var(--bordo);
+}
+.intestazione-elenco h2 {
+  font-family: var(--titoli);
+  font-weight: 400;
+  font-size: 1.8rem;
+  margin: 0 0 .2rem;
+}
+.conteggio { white-space: nowrap; font-family: var(--etichette); text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); }
+
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.3rem;
+}
+
+.scheda {
+  position: relative;
+  background: var(--scheda);
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  transition: transform .12s, box-shadow .12s;
+}
+.scheda:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--inchiostro); }
+.scheda::before {
+  /* cornice interna da etichetta stampata */
+  content: '';
+  position: absolute; inset: 5px;
+  border: 1px solid var(--bordo);
+  opacity: .35;
+  pointer-events: none;
+}
+.scheda-link {
+  display: flex; flex-direction: column; gap: .5rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  min-height: 170px;
+  color: inherit;
+  text-decoration: none;
+}
+.scheda-cat {
+  font-family: var(--etichette);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .75rem;
+  color: var(--rosso);
+  padding-right: 2.2rem;
+}
+.scheda-titolo {
+  font-family: var(--titoli);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  margin: 0;
+  padding-right: 1rem;
+}
+.scheda-dati {
+  margin-top: auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem;
+  font-size: .9rem;
+  color: var(--tenue);
+}
+.tempo { font-weight: 700; color: var(--inchiostro); }
+
+.stella {
+  position: absolute; top: .55rem; right: .6rem;
+  width: 2.3rem; height: 2.3rem;
+  display: grid; place-items: center;
+  border: 0; background: transparent;
+  font-size: 1.6rem; line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--inchiostro);
+}
+.stella.attiva { color: var(--giallo); -webkit-text-stroke: 1.5px var(--inchiostro); }
+
+/* ---------- timbri Bimby / fornello ---------- */
+.timbro {
+  display: inline-block;
+  font-family: var(--etichette);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .85rem;
+  line-height: 1;
+  padding: .4rem .6rem .35rem;
+  border: 3px double currentColor;
+  border-radius: 3px;
+  transform: rotate(-7deg);
+  opacity: .88;
+  /* inchiostro irregolare */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.timbro-bimby { color: var(--rosso); }
+.timbro-bimby::before { content: '⚙ '; }
+.timbro-mano { color: var(--blu-2); }
+.timbro-mano::before { content: '🔥 '; filter: grayscale(1) contrast(2); }
+.timbro-scheda { margin-left: auto; }
+.timbro-grande { font-size: 1.15rem; padding: .55rem .8rem .45rem; border-width: 4px; }
+
+/* ---------- vuoto ---------- */
+.vuoto {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--bordo);
+  border-radius: var(--raggio);
+}
+.vuoto-titolo { font-family: var(--titoli); font-size: 1.6rem; margin: 0 0 .3rem; }
+
+/* ---------- dettaglio ricetta ---------- */
+.briciole { margin-bottom: 1rem; }
+.briciole a {
+  font-family: var(--etichette); text-transform: uppercase; letter-spacing: .1em;
+  text-decoration: none; font-weight: 600;
+}
+
+.ricetta-testa {
+  background: var(--scheda);
+  border: 2px solid var(--bordo);
+  box-shadow: var(--ombra);
+  border-radius: var(--raggio);
+  padding: 1.4rem 1.4rem 1.2rem;
+  position: relative;
+}
+.ricetta-cat {
+  font-family: var(--etichette); text-transform: uppercase; letter-spacing: .15em;
+  font-size: .85rem; color: var(--rosso);
+}
+.ricetta-testa h1 {
+  font-family: var(--titoli);
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.08;
+  margin: .25rem 0 1rem;
+}
+.ricetta-dati {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem;
+  padding: .9rem 0;
+  border-top: 2px solid var(--bordo);
+  border-bottom: 2px solid var(--bordo);
+}
+.dato { display: flex; flex-direction: column; }
+.dato-nome { font-family: var(--etichette); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; color: var(--tenue); }
+.dato-valore { font-size: 1.25rem; font-weight: 700; }
+.dato-nota { font-size: .82rem; font-style: italic; color: var(--tenue); }
+.dato-timbro { margin-left: auto; padding-right: .5rem; }
+
+.azioni { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.pulsante {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: transparent;
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: .45rem .9rem;
+  font-family: var(--etichette); text-transform: uppercase; letter-spacing: .06em; font-size: .88rem;
+}
+.pulsante[aria-pressed="true"], .stella-grande.attiva { background: var(--giallo); color: var(--inchiostro); }
+
+.ricetta-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 1.5rem;
+  margin-top: 1.6rem;
+  align-items: start;
+}
+.riquadro {
+  background: var(--scheda);
+  border: 2px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 1.1rem 1.2rem 1.3rem;
+}
+.riquadro h2 {
+  font-family: var(--etichette);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 1.05rem;
+  margin: -1.1rem -1.2rem 1rem;
+  padding: .55rem 1.2rem;
+  background: var(--blu);
+  color: var(--giallo);
+}
+.aiuto { margin: -.5rem 0 .6rem; font-size: .8rem; font-style: italic; color: var(--tenue); }
+
+.ingredienti ul { list-style: none; margin: 0; padding: 0; }
+.ingredienti li { border-bottom: 1px dashed color-mix(in srgb, var(--bordo) 40%, transparent); }
+.ingredienti li:last-child { border-bottom: 0; }
+.ingredienti label {
+  display: grid;
+  grid-template-columns: 1.3rem 1fr auto;
+  gap: .6rem;
+  align-items: baseline;
+  padding: .5rem 0;
+  cursor: pointer;
+}
+.ingredienti input { accent-color: var(--rosso); width: 1.05rem; height: 1.05rem; margin: 0; transform: translateY(2px); }
+.ingredienti .q { font-weight: 700; text-align: right; white-space: nowrap; }
+.ingredienti input:checked ~ span { text-decoration: line-through; opacity: .45; }
+
+.procedimento ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.passo {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.3rem 1fr;
+  gap: .8rem;
+  align-items: start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: .35rem 0;
+  font-family: var(--testo);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.numero {
+  display: grid; place-items: center;
+  width: 2.3rem; height: 2.3rem;
+  border-radius: 50%;
+  background: var(--rosso);
+  color: #f7efd9;
+  font-family: var(--etichette);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.passo[aria-pressed="true"] .testo { text-decoration: line-through; opacity: .45; }
+.passo[aria-pressed="true"] .numero { background: var(--tenue); }
+.passo[aria-pressed="true"] .numero::before { content: '✓'; }
+.passo[aria-pressed="true"] .numero { font-size: 0; }
+.passo[aria-pressed="true"] .numero::before { font-size: 1.1rem; }
+
+.note { margin-top: 1.3rem; padding: .8rem 1rem; background: var(--fondo-2); border-left: 5px solid var(--giallo); }
+.note h3 { margin: 0 0 .2rem; font-family: var(--etichette); text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; }
+.note p { margin: 0; white-space: pre-line; }
+
+.protocollo {
+  text-align: right;
+  font-family: var(--etichette);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .72rem;
+  color: var(--tenue);
+  margin-top: 1.2rem;
+}
+
+/* ---------- schermi piccoli ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .ricetta-corpo { grid-template-columns: 1fr; }
+  .leva-caso { margin-left: 0; }
+  .dato-timbro { margin-left: 0; }
+}
+
+/* ---------- stampa ---------- */
+@media print {
+  .testata, .piede, .briciole, .azioni, .aiuto { display: none !important; }
+  body { background: #fff; color: #000; }
+  .ricetta-testa, .riquadro { box-shadow: none; }
+  .ricetta-corpo { grid-template-columns: 1fr 1.7fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scheda { transition: none; }
+}

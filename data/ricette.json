@@ -1,0 +1,64 @@
+{
+  "categorie": [
+    { "id": "antipasti", "nome": "Antipasti", "icona": "🥖" },
+    { "id": "primi", "nome": "Primi", "icona": "🍝" },
+    { "id": "secondi", "nome": "Secondi", "icona": "🍗" },
+    { "id": "contorni", "nome": "Contorni", "icona": "🥔" },
+    { "id": "pizze-e-lievitati", "nome": "Pizze e lievitati", "icona": "🍕" },
+    { "id": "dolci", "nome": "Dolci", "icona": "🍰" },
+    { "id": "salse", "nome": "Salse e condimenti", "icona": "🫙" },
+    { "id": "bevande", "nome": "Bevande", "icona": "🍹" }
+  ],
+  "ricette": [
+    {
+      "id": "cotolette-di-pollo-in-padella",
+      "titolo": "Cotolette di pollo in padella",
+      "categoria": "secondi",
+      "bimby": false,
+      "tempo": 25,
+      "tempoNota": "cottura 10-15 minuti",
+      "dosi": "6 bistecche",
+      "ingredienti": [
+        { "q": "6", "nome": "bistecche (fettine) di pollo" },
+        { "q": "2", "nome": "uova" },
+        { "q": "q.b.", "nome": "pangrattato" },
+        { "q": "abbondante", "nome": "olio" },
+        { "q": "q.b.", "nome": "sale" },
+        { "q": "q.b.", "nome": "aglio in polvere" },
+        { "q": "q.b.", "nome": "rosmarino" }
+      ],
+      "procedimento": [
+        "Mettere un pizzico di sale sulle bistecche ancora crude.",
+        "Sbattere le uova in un piatto fondo. Passare ogni bistecca nell'uovo, poi nel pangrattato.",
+        "Scaldare abbondante olio in padella e mettere le bistecche a cuocere.",
+        "Cuocere 10-15 minuti, girandole. Durante la cottura aggiungere ancora un po' di sale, aglio in polvere e rosmarino."
+      ],
+      "note": "",
+      "aggiunta": "2026-12-06"
+    },
+    {
+      "id": "patate-condite-aceto-e-rosmarino",
+      "titolo": "Patate condite con aceto e rosmarino",
+      "categoria": "contorni",
+      "bimby": false,
+      "tempo": 35,
+      "tempoNota": "tempo stimato, dipende da come si cuociono le patate",
+      "dosi": "500 g di patate",
+      "ingredienti": [
+        { "q": "500 g", "nome": "patate" },
+        { "q": "q.b.", "nome": "olio" },
+        { "q": "q.b.", "nome": "aglio in polvere" },
+        { "q": "q.b.", "nome": "aceto" },
+        { "q": "q.b.", "nome": "rosmarino" },
+        { "q": "q.b.", "nome": "sale" }
+      ],
+      "procedimento": [
+        "Pelare le patate e tagliarle in pezzi di dimensioni uguali, così cuociono tutte insieme.",
+        "Cuocere le patate finché sono tenere.",
+        "Una volta pronte, condire con olio, aglio in polvere, aceto, rosmarino e sale. Mescolare bene."
+      ],
+      "note": "",
+      "aggiunta": "2026-12-06"
+    }
+  ]
+}

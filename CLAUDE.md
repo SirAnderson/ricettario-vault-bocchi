@@ -1,0 +1,48 @@
+# Ricettario Vault Bocchi
+
+Sito statico (HTML, CSS, JS senza build) pubblicato con GitHub Pages dal ramo `main` del repo
+`SirAnderson/ricettario-vault-bocchi`. Non c'è pannello admin: le ricette le aggiunge Claude Code su richiesta
+dell'utente, modificando `data/ricette.json`. Lingua: italiano. "Vault" non si traduce mai ("rifugio" no).
+
+## File
+
+- `index.html` – guscio della pagina; `js/app.js` – tutto il sito (elenco, filtri, dettaglio, preferiti);
+  `css/stile.css` – stile manifesto retro anni '30 alla Fallout (carta, blu, giallo). Un solo tema: niente
+  tema "terminale" a fosfori verdi, l'utente non lo vuole.
+- `data/ricette.json` – **l'unico file da toccare per le ricette**: `categorie` e `ricette`.
+- `strumenti/controlla.mjs` – controllo dei dati: `node strumenti/controlla.mjs` (va lanciato prima di ogni commit).
+- Anteprima locale: `.claude/launch.json` (server Python su `http://localhost:8642`).
+
+## Aggiungere una ricetta
+
+L'utente manda la ricetta come testo libero. Riscrivila in ordine senza inventare: se manca un dato (quantità,
+metodo di cottura, Bimby sì/no) usa `q.b.`, una frase neutra o chiedi. Le osservazioni dell'utente ("forse 10-15 m?")
+vanno in `tempoNota` o `note`, non si perdono.
+
+```json
+{
+  "id": "nome-ricetta-minuscolo",          // unico, diventa l'indirizzo #/ricetta/<id>
+  "titolo": "Nome ricetta",
+  "categoria": "secondi",                  // un id di "categorie"; se serve una categoria nuova, aggiungila lì
+  "bimby": false,                          // true = ricetta Bimby (timbro rosso), false = Fornello
+  "tempo": 25,                             // tempo medio totale in minuti (intero)
+  "tempoNota": "cottura 10-15 minuti",     // facoltativo
+  "dosi": "4 persone",                     // facoltativo
+  "ingredienti": [ { "q": "500 g", "nome": "patate" }, { "q": "q.b.", "nome": "sale" } ],
+  "procedimento": [ "Un passo per elemento.", "Frasi brevi, all'infinito." ],
+  "note": "",                              // facoltativo
+  "aggiunta": "2026-12-06"                 // data di inserimento
+}
+```
+
+Per le ricette Bimby scrivi nei passi tempo / temperatura / velocità come sul Bimby (es. "5 min / 100° / vel. 1").
+
+Dopo la modifica: `node strumenti/controlla.mjs`, commit (messaggio in italiano), `git push`. GitHub Pages
+pubblica da solo in circa un minuto.
+
+## Note
+
+- I preferiti stanno nel `localStorage` del browser: sono per dispositivo, non si sincronizzano.
+- Il sito ha `noindex` e `robots.txt` che blocca i motori di ricerca, ma l'indirizzo è raggiungibile da chiunque
+  lo conosca: niente dati personali nelle ricette.
+- Stile: ispirato ai manifesti retro-futuristici anni '30/'50, ma senza loghi o personaggi di Fallout/Vault-Tec.

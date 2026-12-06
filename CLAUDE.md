@@ -39,6 +39,12 @@ Si servono i file così come sono (c'è `.nojekyll`, Pages non li tocca).
 
 ## Pubblicazione
 
+**Prima del commit, se hai cambiato CSS, JS o immagini**: `node strumenti/versione.mjs`. Aumenta il `?v=N` con
+cui `index.html` e `js/app.js` richiamano `css/stile.css`, `js/app.js` e `img/cuoco.svg`. GitHub Pages fa tenere
+i file in cache ai browser per 10 minuti (`Cache-Control: max-age=600`): senza il nuovo `?v=` il telefono
+continua a mostrare la versione vecchia. Le ricette non ne hanno bisogno (`data/ricette.json` si legge sempre
+senza cache). Un nuovo file richiamato da HTML o JS va scritto con `?v=N` come gli altri.
+
 `git push` su `main` → GitHub Pages pubblica da solo in circa un minuto. Per controllare:
 ```powershell
 gh api repos/SirAnderson/ricettario-vault-bocchi/pages/builds/latest --jq '.status + " " + .commit'
@@ -62,6 +68,7 @@ riga finale `Co-Authored-By` di Claude.
 | `manifest.webmanifest` | Per "Aggiungi a schermata Home". |
 | `robots.txt` | Blocca i motori di ricerca. |
 | `strumenti/controlla.mjs` | Controllo dei dati (vedi sopra). |
+| `strumenti/versione.mjs` | Aumenta il `?v=N` dei file per scavalcare la cache dei browser (vedi Pubblicazione). |
 | `.claude/launch.json` | Server di anteprima locale. |
 
 ## Come funziona il sito (`js/app.js`)
@@ -166,3 +173,5 @@ fuori dai motori di ricerca. Niente dati personali nelle ricette.
 - 2026-12-06 — Elmo: mandibola e muso più larghi e squadrati, tubi che scendono verso le spalle.
 - 2026-12-06 — Elmo: mandibola larga data dai cilindri e dai tubi corrugati laterali (non dal guscio), come nel T-60;
   aggiunti i dischi dorati ai lati.
+- 2026-12-06 — Numero di versione `?v=N` su CSS, JS e cuoco (`strumenti/versione.mjs`): il telefono mostrava ancora
+  il cuoco vecchio per la cache di 10 minuti di GitHub Pages.

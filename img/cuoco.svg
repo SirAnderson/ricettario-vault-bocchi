@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" role="img" aria-label="Il cuoco del Vault">
+  <style>
+    .linea { stroke: #1b2a3a; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+    #corpo { animation: saltello 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 100px 270px; }
+    #braccio { animation: mestolo 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 134px 150px; }
+    #occhi { animation: occhiolino 5s steps(1) infinite; transform-box: view-box; transform-origin: 100px 96px; }
+    @keyframes saltello { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) rotate(-1deg); } }
+    @keyframes mestolo { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(10deg); } }
+    @keyframes occhiolino { 0%, 96% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+    @media (prefers-reduced-motion: reduce) { #corpo, #braccio, #occhi { animation: none; } }
+  </style>
+
+  <ellipse cx="100" cy="268" rx="52" ry="7" fill="#1b2a3a" opacity=".18"/>
+
+  <g id="corpo">
+    <!-- gambe e scarpe -->
+    <path class="linea" d="M80 222 L80 252 L96 252 L97 222 Z" fill="#1f3a5f"/>
+    <path class="linea" d="M103 222 L104 252 L120 252 L120 222 Z" fill="#1f3a5f"/>
+    <path class="linea" d="M72 262 Q72 250 88 250 L98 250 Q100 262 96 263 Z" fill="#1b2a3a"/>
+    <path class="linea" d="M102 263 Q100 250 112 250 L122 250 Q130 252 128 262 Z" fill="#1b2a3a"/>
+
+    <!-- braccio sinistro sul fianco -->
+    <path class="linea" d="M70 150 Q46 168 52 190 Q56 200 70 196" fill="none" stroke-width="15"/>
+    <path d="M70 150 Q46 168 52 190 Q56 200 70 196" fill="none" stroke="#f2c14e" stroke-width="8" stroke-linecap="round"/>
+    <circle class="linea" cx="72" cy="194" r="10" fill="#fbf6ea"/>
+
+    <!-- giacca -->
+    <path class="linea" d="M66 146 Q100 132 134 146 L142 222 Q100 230 58 222 Z" fill="#f2c14e"/>
+    <path d="M100 140 L100 226" stroke="#1b2a3a" stroke-width="2.5" opacity=".5"/>
+    <!-- grembiule -->
+    <path class="linea" d="M74 178 L126 178 L130 232 Q100 238 70 232 Z" fill="#fbf6ea"/>
+    <path d="M78 190 Q100 196 122 190" fill="none" stroke="#c0412a" stroke-width="3"/>
+    <!-- bottoni -->
+    <circle cx="90" cy="158" r="3.5" fill="#1b2a3a"/><circle cx="110" cy="158" r="3.5" fill="#1b2a3a"/>
+    <circle cx="90" cy="170" r="3.5" fill="#1b2a3a"/><circle cx="110" cy="170" r="3.5" fill="#1b2a3a"/>
+    <!-- stemma 5 sul grembiule -->
+    <circle class="linea" cx="100" cy="210" r="12" fill="#1f3a5f" stroke-width="3"/>
+    <text x="100" y="216.5" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="#f2c14e">5</text>
+
+    <!-- fazzoletto al collo -->
+    <path class="linea" d="M78 138 Q100 150 122 138 L106 160 L100 154 L94 160 Z" fill="#c0412a"/>
+
+    <!-- orecchie -->
+    <circle class="linea" cx="64" cy="100" r="9" fill="#f6d2a6"/>
+    <circle class="linea" cx="136" cy="100" r="9" fill="#f6d2a6"/>
+    <!-- testa -->
+    <ellipse class="linea" cx="100" cy="102" rx="36" ry="34" fill="#f6d2a6"/>
+    <!-- guance -->
+    <circle cx="76" cy="114" r="7" fill="#e8907a" opacity=".55"/>
+    <circle cx="124" cy="114" r="7" fill="#e8907a" opacity=".55"/>
+    <!-- sopracciglia -->
+    <path d="M80 82 Q88 76 95 81" fill="none" stroke="#1b2a3a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M105 81 Q112 76 120 82" fill="none" stroke="#1b2a3a" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- occhi a spicchio, stile cartone anni '30 -->
+    <g id="occhi">
+      <ellipse cx="88" cy="96" rx="5.5" ry="8.5" fill="#1b2a3a"/>
+      <ellipse cx="112" cy="96" rx="5.5" ry="8.5" fill="#1b2a3a"/>
+      <path d="M88 96 L91.5 89 A5.5 8.5 0 0 0 86 88.5 Z" fill="#fbf6ea"/>
+      <path d="M112 96 L115.5 89 A5.5 8.5 0 0 0 110 88.5 Z" fill="#fbf6ea"/>
+    </g>
+    <!-- naso -->
+    <ellipse class="linea" cx="100" cy="108" rx="7" ry="6" fill="#ef9f86" stroke-width="3"/>
+    <!-- baffi -->
+    <path class="linea" d="M100 115 Q90 112 82 118 Q78 122 74 118 Q78 128 90 122 Q96 120 100 118 Q104 120 110 122 Q122 128 126 118 Q122 122 118 118 Q110 112 100 115 Z" fill="#5a3a22" stroke-width="2.5"/>
+    <!-- sorriso -->
+    <path d="M88 125 Q100 134 112 125" fill="none" stroke="#1b2a3a" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- cappello da cuoco -->
+    <path class="linea" d="M72 72 L72 56 Q60 50 64 36 Q68 22 84 26 Q90 10 106 14 Q122 12 124 28 Q140 26 138 42 Q136 52 128 56 L128 72 Z" fill="#fbf6ea"/>
+    <path class="linea" d="M70 64 Q100 72 130 64 L130 76 Q100 84 70 76 Z" fill="#fbf6ea"/>
+    <path d="M90 34 Q94 46 92 58 M108 30 Q112 44 110 58" fill="none" stroke="#1b2a3a" stroke-width="2" opacity=".35"/>
+
+    <!-- braccio destro col mestolo, si muove -->
+    <g id="braccio">
+      <path class="linea" d="M130 150 Q154 140 160 112" fill="none" stroke-width="15"/>
+      <path d="M130 150 Q154 140 160 112" fill="none" stroke="#f2c14e" stroke-width="8" stroke-linecap="round"/>
+      <!-- mestolo di legno -->
+      <path class="linea" d="M163 112 L170 50" stroke-width="7"/>
+      <path d="M163 112 L170 50" stroke="#c48a4a" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse class="linea" cx="171" cy="40" rx="10" ry="14" fill="#c48a4a" stroke-width="3.5" transform="rotate(6 171 40)"/>
+      <circle class="linea" cx="161" cy="112" r="11" fill="#fbf6ea"/>
+      <path d="M152 108 Q161 104 168 108" fill="none" stroke="#1b2a3a" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

@@ -89,6 +89,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 
+/* il cuoco del Vault, in piedi sul bordo della testata */
+.cuoco {
+  position: absolute;
+  left: max(.5rem, calc(50% - 520px));
+  bottom: -2px;
+  height: 178px;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(4px 4px 0 rgba(15, 31, 51, .55));
+}
+.cuoco-piccolo { display: block; height: 120px; width: auto; margin: 0 auto .6rem; }
+
 /* ---------- struttura ---------- */
 main {
   flex: 1;
@@ -425,6 +437,8 @@ main:focus { outline: none; }
 /* ---------- schermi piccoli ---------- */
 @media (max-width: 760px) {
   body { font-size: 16px; }
+  .testata { padding-top: 1rem; }
+  .cuoco { position: relative; left: auto; bottom: auto; display: block; height: 120px; margin: 0 auto .4rem; }
   .ricetta-corpo { grid-template-columns: 1fr; }
   .leva-caso { margin-left: 0; }
   .dato-timbro { margin-left: 0; }

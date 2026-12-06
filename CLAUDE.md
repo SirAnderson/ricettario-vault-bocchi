@@ -56,4 +56,7 @@ Solo l'utente (proprietario, nessun collaboratore) può fare push, merge e cambi
 - I preferiti stanno nel `localStorage` del browser: sono per dispositivo, non si sincronizzano.
 - Il sito ha `noindex` e `robots.txt` che blocca i motori di ricerca, ma l'indirizzo è raggiungibile da chiunque
   lo conosca: niente dati personali nelle ricette.
-- Stile: ispirato ai manifesti retro-futuristici anni '30/'50, ma senza loghi o personaggi di Fallout/Vault-Tec.
+- Stile: ispirato ai manifesti retro-futuristici anni '30/'50, ma senza loghi o personaggi di Fallout/Vault-Tec:
+  il repo è pubblico, quindi **niente Vault Boy** (quello di GeekHome è di Bethesda, solo per uso privato).
+  La mascotte è il cuoco originale `img/cuoco.svg` (SVG animato con CSS interno: mestolo, saltello, occhiolino),
+  in testata e nello stato "Dispensa vuota".

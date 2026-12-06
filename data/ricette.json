@@ -37,12 +37,12 @@
       "aggiunta": "2026-12-06"
     },
     {
-      "id": "patate-condite-aceto-e-rosmarino",
-      "titolo": "Patate condite con aceto e rosmarino",
+      "id": "patate-lesse-condite",
+      "titolo": "Patate lesse condite con aceto e rosmarino",
       "categoria": "contorni",
       "bimby": false,
       "tempo": 35,
-      "tempoNota": "tempo stimato, dipende da come si cuociono le patate",
+      "tempoNota": "lessatura circa 20-25 minuti",
       "dosi": "500 g di patate",
       "ingredienti": [
         { "q": "500 g", "nome": "patate" },
@@ -54,7 +54,7 @@
       ],
       "procedimento": [
         "Pelare le patate e tagliarle in pezzi di dimensioni uguali, così cuociono tutte insieme.",
-        "Cuocere le patate finché sono tenere.",
+        "Lessarle finché sono tenere (la forchetta entra senza sforzo), poi scolarle.",
         "Una volta pronte, condire con olio, aglio in polvere, aceto, rosmarino e sale. Mescolare bene."
       ],
       "note": "",

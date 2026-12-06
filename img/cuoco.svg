@@ -43,18 +43,22 @@
     <path class="linea" d="M78 138 Q100 150 122 138 L106 160 L100 154 L94 160 Z" fill="#c0412a"/>
 
     <!-- elmo da armatura atomica in stile T-60 della Confraternita (disegno originale, senza stemmi) -->
+    <!-- tubi corrugati: escono dai cilindri agli angoli della mandibola, sporgono di lato e girano verso la nuca -->
+    <path d="M62 139 Q40 142 39 124 Q38 110 52 104 M138 139 Q160 142 161 124 Q162 110 148 104" fill="none" stroke="#1b2a3a" stroke-width="15" stroke-linecap="round"/>
+    <path d="M62 139 Q40 142 39 124 Q38 110 52 104 M138 139 Q160 142 161 124 Q162 110 148 104" fill="none" stroke="#6f786a" stroke-width="9" stroke-linecap="round"/>
+    <path d="M62 139 Q40 142 39 124 Q38 110 52 104 M138 139 Q160 142 161 124 Q162 110 148 104" fill="none" stroke="#1b2a3a" stroke-width="9" stroke-dasharray="1.6 3.2" opacity=".55"/>
     <!-- collare -->
-    <path class="linea" d="M60 143 Q100 132 140 143 L136 156 Q100 146 64 156 Z" fill="#5f6859"/>
-    <!-- tubi corrugati dal muso alle spalle -->
-    <path d="M80 146 Q64 150 62 168 M120 146 Q136 150 138 168" fill="none" stroke="#1b2a3a" stroke-width="10" stroke-linecap="round"/>
-    <path d="M80 146 Q64 150 62 168 M120 146 Q136 150 138 168" fill="none" stroke="#a7ae9c" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="2.5 2.2"/>
+    <path class="linea" d="M64 142 Q100 132 136 142 L132 155 Q100 145 68 155 Z" fill="#5f6859"/>
     <!-- lampada sul lato destro e manopola a sinistra -->
     <rect class="linea" x="132" y="62" width="15" height="20" rx="4" fill="#5f6859" transform="rotate(14 139 72)"/>
     <ellipse class="linea" cx="143" cy="62" rx="7" ry="4" fill="#fff3c4" stroke-width="3" transform="rotate(14 143 62)"/>
     <circle class="linea" cx="62" cy="70" r="5" fill="#5f6859" stroke-width="3"/>
+    <!-- dischi dorati ai lati, all'altezza degli occhi -->
+    <ellipse class="linea" cx="57" cy="106" rx="5" ry="11" fill="#d9b25a" stroke-width="3"/>
+    <ellipse class="linea" cx="143" cy="106" rx="5" ry="11" fill="#d9b25a" stroke-width="3"/>
     <!-- guscio -->
-    <path class="linea" d="M58 98 Q56 58 100 54 Q144 58 142 98 L142 128 Q141 146 126 150 L74 150 Q59 146 58 128 Z" fill="#8c9586"/>
-    <path d="M66 120 Q62 84 80 66" fill="none" stroke="#c3cab7" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path class="linea" d="M58 98 Q56 58 100 54 Q144 58 142 98 L139 124 Q136 145 120 149 L80 149 Q64 145 61 124 Z" fill="#8c9586"/>
+    <path d="M67 118 Q62 84 80 66" fill="none" stroke="#c3cab7" stroke-width="5" stroke-linecap="round" opacity=".8"/>
     <!-- cresta centrale -->
     <path class="linea" d="M93 58 L107 58 L106 88 L94 88 Z" fill="#a3ab9a" stroke-width="3"/>
     <!-- fronte "arrabbiata" -->
@@ -69,9 +73,14 @@
       <path d="M75 106 L85 108 M125 106 L115 108" stroke="#fffbe8" stroke-width="2" stroke-linecap="round"/>
     </g>
     <!-- scanalature a V sulle guance -->
-    <path d="M64 120 L80 145 M71 118 L85 140 M136 120 L120 145 M129 118 L115 140" fill="none" stroke="#1b2a3a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M70 120 L84 142 M76 118 L88 137 M130 120 L116 142 M124 118 L112 137" fill="none" stroke="#1b2a3a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <!-- cilindri agli angoli della mandibola, da cui partono i tubi -->
+    <circle class="linea" cx="64" cy="137" r="10" fill="#7a8374"/>
+    <circle cx="64" cy="137" r="5" fill="#5f6859" stroke="#1b2a3a" stroke-width="2"/>
+    <circle class="linea" cx="136" cy="137" r="10" fill="#7a8374"/>
+    <circle cx="136" cy="137" r="5" fill="#5f6859" stroke="#1b2a3a" stroke-width="2"/>
     <!-- muso con il filtro tondo a raggi -->
-    <path class="linea" d="M86 117 L114 117 L121 147 L79 147 Z" fill="#7a8374" stroke-width="3.5"/>
+    <path class="linea" d="M87 117 L113 117 L118 146 L82 146 Z" fill="#7a8374" stroke-width="3.5"/>
     <circle class="linea" cx="100" cy="132" r="12" fill="#5f6859" stroke-width="3.5"/>
     <circle cx="100" cy="132" r="8" fill="#a3ab9a" stroke="#1b2a3a" stroke-width="2"/>
     <path d="M100 124 V140 M93 128 L107 136 M93 136 L107 128" stroke="#1b2a3a" stroke-width="2"/>

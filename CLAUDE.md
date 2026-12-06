@@ -126,10 +126,13 @@ Formato del file: indentazione di 2 spazi, ingredienti e categorie su una riga c
 - **Niente loghi o personaggi di Fallout/Vault-Tec**: il repo è pubblico. Il Vault Boy di GeekHome è di
   Bethesda e resta solo lì (uso privato). La mascotte qui è il cuoco originale `img/cuoco.svg`, in testata e
   nella "Dispensa vuota": porta un elmo da armatura atomica disegnato da zero sul modello del **T-60 della
-  Confraternita d'Acciaio** (riferimento: foto del T-60 sul wiki di Fallout su Fandom). Tratti da mantenere: fronte
-  "arrabbiata" a M, cresta centrale, mandibola larga e squadrata (quasi quanto la fronte, non a punta), oculari gialli inclinati, muso con filtro tondo a raggi, scanalature a V
-  sulle guance, lampada sul lato destro, tubi corrugati verso le spalle, collare. **Senza lo stemma** della
-  Confraternita (marchio Bethesda). Il cappello da chef sta sopra l'elmo.
+  Confraternita d'Acciaio**. Tratti da mantenere: fronte
+  "arrabbiata" a M, cresta centrale, oculari gialli inclinati, muso con filtro tondo a raggi, scanalature a V
+  sulle guance, lampada sul lato destro, dischi dorati ai lati, collare e soprattutto i **due cilindri agli
+  angoli della mandibola con i grossi tubi corrugati che sporgono di lato e girano verso la nuca**: sono loro a
+  far sembrare larga la mandibola (il guscio resta un po' rastremato). Riferimento visto: foto dell'elmo T-60 di
+  Fallout 76 sul wiki di Fandom (raggiunto con Claude in Chrome: i wiki bloccano il
+  browser dell'app). **Senza lo stemma** della Confraternita (marchio Bethesda). Il cappello da chef sta sopra l'elmo.
 - **Telefono prima di tutto** (~375 px): tutto compatto in verticale per vedere più cose senza scorrere.
   Etichette e pulsanti di una o due parole, righe di filtri che scorrono di lato invece di andare a capo,
   testate basse, schede basse una per riga. Piè di pagina solo "Ricettario Vault Bocchi".
@@ -161,3 +164,5 @@ fuori dai motori di ricerca. Niente dati personali nelle ricette.
   chef sopra; oculari che si illuminano.
 - 2026-12-06 — Elmo ridisegnato sul modello del T-60 della Confraternita (la prima versione non convinceva).
 - 2026-12-06 — Elmo: mandibola e muso più larghi e squadrati, tubi che scendono verso le spalle.
+- 2026-12-06 — Elmo: mandibola larga data dai cilindri e dai tubi corrugati laterali (non dal guscio), come nel T-60;
+  aggiunti i dischi dorati ai lati.

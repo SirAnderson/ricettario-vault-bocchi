@@ -57,7 +57,7 @@ riga finale `Co-Authored-By` di Claude.
 | `js/app.js` | Tutto il sito: caricamento dati, instradamento, elenco e filtri, scheda ricetta, preferiti, modalità cucina, avvisi, animazioni. |
 | `css/stile.css` | Stile unico. Variabili colore/font in `:root`; stile telefono in `@media (max-width: 600px)`; animazioni nella sezione "animazioni". |
 | `data/ricette.json` | **Le ricette e le categorie.** L'unico file da toccare per aggiungere o correggere ricette. |
-| `img/cuoco.svg` | Mascotte originale animata (CSS dentro l'SVG: mestolo, saltello, occhiolino). |
+| `img/cuoco.svg` | Mascotte originale animata: cuoco con elmo da armatura atomica e cappello da chef sopra. CSS dentro l'SVG: mestolo, saltello, oculari che si illuminano e "sbattono". `viewBox` 0 -12 200 292 (in `index.html` `width`/`height` 200×292). |
 | `img/icona.svg` | Icona del sito e della scorciatoia sul telefono. |
 | `manifest.webmanifest` | Per "Aggiungi a schermata Home". |
 | `robots.txt` | Blocca i motori di ricerca. |
@@ -125,7 +125,9 @@ Formato del file: indentazione di 2 spazi, ingredienti e categorie su una riga c
 - **"Vault" non si traduce mai** ("rifugio" no): "Vault 5", "Vault Bocchi".
 - **Niente loghi o personaggi di Fallout/Vault-Tec**: il repo è pubblico. Il Vault Boy di GeekHome è di
   Bethesda e resta solo lì (uso privato). La mascotte qui è il cuoco originale `img/cuoco.svg`, in testata e
-  nella "Dispensa vuota".
+  nella "Dispensa vuota": porta un elmo da armatura atomica disegnato da zero (cupola con rivetti, oculari
+  gialli, respiratore, filtri, collare), ispirato alla Confraternita d'Acciaio ma **senza il suo stemma**
+  (marchio Bethesda), con il cappello da chef sopra l'elmo.
 - **Telefono prima di tutto** (~375 px): tutto compatto in verticale per vedere più cose senza scorrere.
   Etichette e pulsanti di una o due parole, righe di filtri che scorrono di lato invece di andare a capo,
   testate basse, schede basse una per riga. Piè di pagina solo "Ricettario Vault Bocchi".
@@ -153,3 +155,5 @@ fuori dai motori di ricerca. Niente dati personali nelle ricette.
 - 2026-12-06 — Ingredienti in grassetto nel procedimento (`**...**`); avvisi a comparsa per preferiti e
   modalità cucina; animazioni semplici (cambio pagina, pressione, stella, passi); ritorno alla posizione
   nell'elenco. CLAUDE.md riscritto completo.
+- 2026-12-06 — Il cuoco porta un elmo da armatura atomica (stile Confraternita, senza stemma), cappello da
+  chef sopra; oculari che si illuminano.

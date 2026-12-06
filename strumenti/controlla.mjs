@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 
 const file = new URL('../data/ricette.json', import.meta.url);
 const errori = [];
+const avvisi = [];
+const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 let dati;
 try {
   dati = JSON.parse(readFileSync(file, 'utf8'));
@@ -31,9 +33,19 @@ for (const r of dati.ricette ?? []) {
   if (!Array.isArray(r.ingredienti) || !r.ingredienti.length) errori.push(`${chi}: mancano gli ingredienti`);
   else r.ingredienti.forEach((i, n) => { if (!i.nome || i.q === undefined) errori.push(`${chi}: ingrediente ${n + 1} senza nome o q`); });
   if (!Array.isArray(r.procedimento) || !r.procedimento.length) errori.push(`${chi}: manca il procedimento`);
+  else r.procedimento.forEach((passo, n) => {
+    if ((passo.match(/\*\*/g) || []).length % 2) errori.push(`${chi}: passo ${n + 1} ha un ** non chiuso`);
+  });
+  // ogni ingrediente dovrebbe comparire in grassetto almeno una volta nel procedimento (solo avviso)
+  const inGrassetto = norm((r.procedimento || []).flatMap((p) => [...p.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1])).join(' | '));
+  for (const i of r.ingredienti || []) {
+    const parola = norm(i.nome).split(/[\s(]/)[0].slice(0, 5);
+    if (parola && !inGrassetto.includes(parola)) avvisi.push(`${chi}: "${i.nome}" non compare in grassetto nel procedimento`);
+  }
   if (r.aggiunta && !/^\d{4}-\d{2}-\d{2}$/.test(r.aggiunta)) errori.push(`${chi}: aggiunta deve essere AAAA-MM-GG`);
 }
 
+if (avvisi.length) console.warn(avvisi.map((a) => `! ${a}`).join('\n'));
 if (errori.length) {
   console.error(errori.map((e) => `✗ ${e}`).join('\n'));
   process.exit(1);

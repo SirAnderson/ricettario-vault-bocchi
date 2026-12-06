@@ -34,6 +34,7 @@ body {
   font-family: var(--testo);
   font-size: 17px;
   line-height: 1.55;
+  overflow-x: clip; /* le animazioni laterali non devono far scorrere la pagina */
 }
 
 a { color: var(--blu-2); }
@@ -196,7 +197,6 @@ main:focus { outline: none; }
   font-size: 1.35rem;
   line-height: 1;
 }
-.dado:active { transform: rotate(-20deg); }
 
 /* ---------- elenco ---------- */
 .intestazione-elenco {
@@ -445,6 +445,59 @@ main:focus { outline: none; }
   margin-top: 1.2rem;
 }
 
+/* ---------- grassetto nel procedimento (ingredienti) ---------- */
+.passo strong, .note strong { font-weight: 700; color: var(--blu); }
+.passo[aria-pressed="true"] strong { color: inherit; }
+
+/* ---------- avviso a comparsa ---------- */
+.avviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 50;
+  max-width: min(92vw, 420px);
+  padding: .55rem 1rem;
+  background: var(--blu);
+  color: var(--giallo);
+  border: 2px solid var(--giallo);
+  border-radius: var(--raggio);
+  box-shadow: 4px 4px 0 var(--inchiostro);
+  font-family: var(--etichette);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .85rem;
+  text-align: center;
+  transform: translate(-50%, 160%);
+  opacity: 0;
+  transition: transform .25s ease, opacity .25s ease;
+  pointer-events: none;
+}
+.avviso.visibile { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---------- animazioni ---------- */
+/* cambio pagina: la ricetta entra da destra, l'elenco torna da sinistra */
+#app.entra { animation: dissolvenza .3s ease-out; }
+#app.entra-avanti { animation: da-destra .24s ease-out; }
+#app.entra-indietro { animation: da-sinistra .24s ease-out; }
+@keyframes dissolvenza { from { opacity: 0; } }
+@keyframes da-destra { from { opacity: 0; transform: translateX(28px); } }
+@keyframes da-sinistra { from { opacity: 0; transform: translateX(-28px); } }
+
+/* pressione: la scheda o il pulsante "affonda" nella carta */
+.scheda:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--inchiostro); transition-duration: .05s; }
+.pulsante:active, .leva:active, .biglietto:active, .selettore button:active, .briciole a:active { transform: translate(1px, 2px); }
+.dado:active { transform: rotate(-25deg) scale(.92); }
+.salto { display: inline-block; animation: salto .35s ease-out; }
+@keyframes salto { 40% { transform: scale(1.5) rotate(-12deg); } }
+.scatto { animation: scatto .25s ease-out; }
+@keyframes scatto { 50% { transform: scale(1.25); } }
+.icona-stella { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  #app.entra, #app.entra-avanti, #app.entra-indietro, .salto, .scatto { animation: none; }
+  .avviso { transition: none; }
+}
+
 /* ---------- schermi piccoli ---------- */
 @media (max-width: 760px) {
   .ricetta-corpo { grid-template-columns: 1fr; }
@@ -493,6 +546,8 @@ main:focus { outline: none; }
   .griglia { grid-template-columns: 1fr; gap: .6rem; }
   .scheda { box-shadow: 3px 3px 0 var(--inchiostro); }
   .scheda:hover { transform: none; box-shadow: 3px 3px 0 var(--inchiostro); }
+  .scheda:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--inchiostro); }
+  .avviso { font-size: .78rem; }
   .scheda::before { inset: 3px; }
   .scheda-link { min-height: 0; padding: .55rem .75rem .6rem; gap: .2rem; }
   .scheda-cat { font-size: .66rem; }

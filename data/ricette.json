@@ -28,10 +28,10 @@
         { "q": "q.b.", "nome": "rosmarino" }
       ],
       "procedimento": [
-        "Mettere un pizzico di sale sulle bistecche ancora crude.",
-        "Sbattere le uova in un piatto fondo. Passare ogni bistecca nell'uovo, poi nel pangrattato.",
-        "Scaldare abbondante olio in padella e mettere le bistecche a cuocere.",
-        "Cuocere 10-15 minuti, girandole. Durante la cottura aggiungere ancora un po' di sale, aglio in polvere e rosmarino."
+        "Mettere un pizzico di **sale** sulle **bistecche** ancora crude.",
+        "Sbattere le **uova** in un piatto fondo. Passare ogni **bistecca** nell'**uovo**, poi nel **pangrattato**.",
+        "Scaldare abbondante **olio** in padella e mettere le **bistecche** a cuocere.",
+        "Cuocere 10-15 minuti, girandole. Durante la cottura aggiungere ancora un po' di **sale**, **aglio in polvere** e **rosmarino**."
       ],
       "note": "",
       "aggiunta": "2026-12-06"
@@ -53,9 +53,9 @@
         { "q": "q.b.", "nome": "sale" }
       ],
       "procedimento": [
-        "Pelare le patate e tagliarle in pezzi di dimensioni uguali, così cuociono tutte insieme.",
+        "Pelare le **patate** e tagliarle in pezzi di dimensioni uguali, così cuociono tutte insieme.",
         "Lessarle finché sono tenere (la forchetta entra senza sforzo), poi scolarle.",
-        "Una volta pronte, condire con olio, aglio in polvere, aceto, rosmarino e sale. Mescolare bene."
+        "Una volta pronte, condire con **olio**, **aglio in polvere**, **aceto**, **rosmarino** e **sale**. Mescolare bene."
       ],
       "note": "",
       "aggiunta": "2026-12-06"

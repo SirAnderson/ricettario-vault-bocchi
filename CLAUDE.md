@@ -1,51 +1,134 @@
 # Ricettario Vault Bocchi
 
-Sito statico (HTML, CSS, JS senza build) pubblicato con GitHub Pages dal ramo `main` del repo **pubblico**
-`SirAnderson/ricettario-vault-bocchi`: **https://siranderson.github.io/ricettario-vault-bocchi/**. Non c'è pannello admin: le ricette le aggiunge Claude Code su richiesta
-dell'utente, modificando `data/ricette.json`. Lingua: italiano. "Vault" non si traduce mai ("rifugio" no).
+> **Tieni aggiornato questo file.** Ogni modifica al progetto (funzioni, file, stile, regole, repo, deploy) va
+> riportata qui nella sezione giusta, più una riga nel registro in fondo con la data. Fa parte del lavoro, non è
+> un extra: si aggiorna nello stesso commit della modifica.
 
-## File
+Ricettario di casa dell'utente, da consultare soprattutto dallo smartphone. Lingua: italiano (testi, codice,
+commit). **Non c'è pannello admin**: le ricette le manda l'utente in chat e Claude Code le inserisce.
 
-- `index.html` – guscio della pagina; `js/app.js` – tutto il sito (elenco, filtri, dettaglio, preferiti);
-  `css/stile.css` – stile manifesto retro anni '30 alla Fallout (carta, blu, giallo). Un solo tema: niente
-  tema "terminale" a fosfori verdi, l'utente non lo vuole.
-- `data/ricette.json` – **l'unico file da toccare per le ricette**: `categorie` e `ricette`.
-- `strumenti/controlla.mjs` – controllo dei dati: `node strumenti/controlla.mjs` (va lanciato prima di ogni commit).
-- Anteprima locale: `.claude/launch.json` (server Python su `http://localhost:8642`).
+## Dove sta
 
-## Telefono prima di tutto
+| | |
+|---|---|
+| Sito | **https://siranderson.github.io/ricettario-vault-bocchi/** |
+| Repo | [`SirAnderson/ricettario-vault-bocchi`](https://github.com/SirAnderson/ricettario-vault-bocchi), **pubblico**, ramo `main` |
+| Cartella locale | `C:\Projects\Ricette Vault Bocchi` |
+| Hosting | GitHub Pages, "deploy from branch" `main` / radice (nessun workflow nostro) |
 
-Il sito si usa soprattutto dallo smartphone (stretto, ~375 px): tutto deve stare compatto in verticale, per
-vedere più informazioni possibile senza scorrere. Etichette e pulsanti brevi (una o due parole), righe di filtri
-che scorrono di lato invece di andare a capo, `tempoNota` breve (es. "cottura 10-15 min"). Ogni modifica
-grafica va provata a 375 px (stile per telefono in `@media (max-width: 600px)` di `css/stile.css`).
+## Come si "builda" e si prova
 
-## Aggiungere una ricetta
+**Non c'è build**: HTML, CSS e JavaScript (moduli ES) scritti a mano, nessuna dipendenza, nessun `npm`.
+Si servono i file così come sono (c'è `.nojekyll`, Pages non li tocca).
 
-L'utente manda la ricetta come testo libero. Riscrivila in ordine senza inventare: se manca un dato (quantità,
-metodo di cottura, Bimby sì/no) usa `q.b.`, una frase neutra o chiedi. Le osservazioni dell'utente ("forse 10-15 m?")
-vanno in `tempoNota` o `note`, non si perdono.
+- **Anteprima locale**: il sito legge `data/ricette.json` con `fetch`, quindi serve un server (aprire
+  `index.html` con doppio clic non funziona). `.claude/launch.json` ha la configurazione `ricettario`
+  (`python -m http.server 8642`) → `http://localhost:8642`. A mano:
+  ```powershell
+  python -m http.server 8642 --bind 127.0.0.1
+  ```
+- **Controllo dei dati** (sempre prima di un commit che tocca le ricette):
+  ```powershell
+  node strumenti/controlla.mjs
+  ```
+  Errori bloccanti: JSON non valido, id doppi o non `minuscolo-con-trattini`, categoria inesistente, `bimby` non
+  booleano, `tempo` non intero, ingredienti o procedimento mancanti, `**` non chiusi, data non `AAAA-MM-GG`.
+  Avviso (non bloccante): ingrediente che non compare mai in grassetto nel procedimento.
+- **Prove grafiche**: ogni modifica si prova a **375 px** (telefono) e su schermo largo, nel browser
+  dell'app (`preview_start` con `ricettario`), controllando anche la console.
+
+## Pubblicazione
+
+`git push` su `main` → GitHub Pages pubblica da solo in circa un minuto. Per controllare:
+```powershell
+gh api repos/SirAnderson/ricettario-vault-bocchi/pages/builds/latest --jq '.status + " " + .commit'
+```
+Dopo il push verifica che lo stato sia `built` e che il sito servito contenga la modifica.
+
+Commit: messaggio in italiano, autore con la mail anonima `7189387+SirAnderson@users.noreply.github.com`
+(già impostata nella config locale del repo: il repo è pubblico, la mail personale non deve mai comparire),
+riga finale `Co-Authored-By` di Claude.
+
+## Struttura dei file
+
+| File | Cosa contiene |
+|---|---|
+| `index.html` | Guscio: testata (cuoco + nome), `<main id="app">` riempito dal JS, piè di pagina. `noindex`. |
+| `js/app.js` | Tutto il sito: caricamento dati, instradamento, elenco e filtri, scheda ricetta, preferiti, modalità cucina, avvisi, animazioni. |
+| `css/stile.css` | Stile unico. Variabili colore/font in `:root`; stile telefono in `@media (max-width: 600px)`; animazioni nella sezione "animazioni". |
+| `data/ricette.json` | **Le ricette e le categorie.** L'unico file da toccare per aggiungere o correggere ricette. |
+| `img/cuoco.svg` | Mascotte originale animata (CSS dentro l'SVG: mestolo, saltello, occhiolino). |
+| `img/icona.svg` | Icona del sito e della scorciatoia sul telefono. |
+| `manifest.webmanifest` | Per "Aggiungi a schermata Home". |
+| `robots.txt` | Blocca i motori di ricerca. |
+| `strumenti/controlla.mjs` | Controllo dei dati (vedi sopra). |
+| `.claude/launch.json` | Server di anteprima locale. |
+
+## Come funziona il sito (`js/app.js`)
+
+- **Instradamento con l'hash**: `#/` = elenco, `#/ricetta/<id>` = scheda. Ogni ricetta ha quindi un link suo.
+- **Elenco**: ricerca (titolo, note, nomi degli ingredienti, senza accenti), categorie a biglietto (solo quelle
+  con almeno una ricetta, con il conteggio), filtro Bimby (Tutte / Bimby / No Bimby), ★ Preferiti, ⏱ ≤ 30 min,
+  🎲 ricetta a caso (tra quelle filtrate). I filtri restano in memoria finché la pagina è aperta; tornando
+  all'elenco si riparte dalla stessa posizione di scorrimento.
+- **Scheda ricetta**: tempo medio + nota, dosi, timbro Bimby (rosso) / Fornello (blu), ingredienti da spuntare,
+  passi da spuntare, note. `**testo**` nel procedimento e nelle note diventa **grassetto** (funzione `conGrassetto`).
+- **Preferiti**: `localStorage` chiave `vb-preferiti` (array di id). Sono **per dispositivo**, non si sincronizzano.
+- **Modalità cucina** (🔆 Cucina): usa la Screen Wake Lock API per non far spegnere lo schermo mentre si cucina;
+  si spegne cambiando pagina, si riprende tornando nell'app. Se il browser non la supporta o la nega, lo dice
+  con un avviso (es. l'anteprima nel browser dell'app la nega sempre: si prova solo sul telefono, in HTTPS).
+- **Avvisi a comparsa** (`avviso(testo)`): striscia blu in basso per 2,6 s, per ogni azione che altrimenti non
+  si vedrebbe (preferiti, modalità cucina).
+- **Animazioni** (semplici, disattivate con "riduci movimento"): la ricetta entra da destra, l'elenco torna da
+  sinistra, primo caricamento in dissolvenza; schede e pulsanti "affondano" quando si premono; la stella salta;
+  il numero del passo fa uno scatto quando si spunta; il 🎲 ruota.
+
+## Dati: `data/ricette.json`
 
 ```json
 {
-  "id": "nome-ricetta-minuscolo",          // unico, diventa l'indirizzo #/ricetta/<id>
+  "id": "nome-ricetta-minuscolo",          // unico, diventa l'indirizzo #/ricetta/<id>; non cambiarlo dopo
   "titolo": "Nome ricetta",
-  "categoria": "secondi",                  // un id di "categorie"; se serve una categoria nuova, aggiungila lì
+  "categoria": "secondi",                  // un id di "categorie"
   "bimby": false,                          // true = ricetta Bimby (timbro rosso), false = Fornello
   "tempo": 25,                             // tempo medio totale in minuti (intero)
   "tempoNota": "cottura 10-15 min",        // facoltativo, breve
   "dosi": "4 persone",                     // facoltativo
   "ingredienti": [ { "q": "500 g", "nome": "patate" }, { "q": "q.b.", "nome": "sale" } ],
-  "procedimento": [ "Un passo per elemento.", "Frasi brevi, all'infinito." ],
-  "note": "",                              // facoltativo
+  "procedimento": [ "Pelare le **patate**.", "Aggiungere il **sale**." ],
+  "note": "",                              // facoltativo, accetta **grassetto**
   "aggiunta": "2026-12-06"                 // data di inserimento
 }
 ```
 
-Per le ricette Bimby scrivi nei passi tempo / temperatura / velocità come sul Bimby (es. "5 min / 100° / vel. 1").
+Categorie esistenti: antipasti, primi, secondi, contorni, pizze-e-lievitati, dolci, salse, bevande (con emoji).
+Se ne serve una nuova si aggiunge in `categorie`; nell'elenco compaiono solo quelle che hanno ricette.
+Formato del file: indentazione di 2 spazi, ingredienti e categorie su una riga ciascuno.
 
-Dopo la modifica: `node strumenti/controlla.mjs`, commit (messaggio in italiano), `git push`. GitHub Pages
-pubblica da solo in circa un minuto.
+## Regole per scrivere le ricette
+
+- L'utente manda la ricetta come testo libero: riscrivila in ordine **senza inventare**. Se manca un dato
+  (quantità, metodo di cottura, Bimby sì/no) usa `q.b.` o una frase neutra e **chiedi**. Le sue osservazioni
+  ("forse 10-15 m?") finiscono in `tempoNota` o `note`, non si perdono.
+- **Nel procedimento gli ingredienti vanno sempre in grassetto** (`**olio**`), almeno la prima volta che
+  compaiono in ogni passo. `controlla.mjs` avvisa se un ingrediente non è mai in grassetto.
+- Passi brevi, uno per azione, verbi all'infinito ("Pelare", "Cuocere").
+- Ricette Bimby: nei passi tempo / temperatura / velocità come sul Bimby (es. "5 min / 100° / vel. 1").
+- `tempo` è il totale medio; il dettaglio (cottura, riposo) va in `tempoNota`.
+
+## Stile e grafica
+
+- **Manifesto retro anni '30 alla Fallout**: fondo carta con grana, blu `#1f3a5f`, giallo `#f2c14e`, rosso
+  `#c0412a`, ombre nette "stampate", testata a raggi. Font: Limelight (titoli), Oswald (etichette),
+  Courier Prime (testo), da Google Fonts.
+- **Un solo tema.** Niente tema "terminale" a fosfori verdi: l'utente l'ha scartato.
+- **"Vault" non si traduce mai** ("rifugio" no): "Vault 5", "Vault Bocchi".
+- **Niente loghi o personaggi di Fallout/Vault-Tec**: il repo è pubblico. Il Vault Boy di GeekHome è di
+  Bethesda e resta solo lì (uso privato). La mascotte qui è il cuoco originale `img/cuoco.svg`, in testata e
+  nella "Dispensa vuota".
+- **Telefono prima di tutto** (~375 px): tutto compatto in verticale per vedere più cose senza scorrere.
+  Etichette e pulsanti di una o due parole, righe di filtri che scorrono di lato invece di andare a capo,
+  testate basse, schede basse una per riga. Piè di pagina solo "Ricettario Vault Bocchi".
 
 ## Repo e protezioni (impostate il 2026-12-06)
 
@@ -53,17 +136,20 @@ Solo l'utente (proprietario, nessun collaboratore) può fare push, merge e cambi
 - regola "Proteggi main": vietati cancellazione e force push su `main`;
 - Issues, Wiki, Projects, Discussions spenti;
 - limite interazioni "solo collaboratori" (nessun estraneo apre PR o commenta): **scade il 2027-06-06**, va
-  rinnovato con `gh api -X PUT repos/SirAnderson/ricettario-vault-bocchi/interaction-limits -f limit=collaborators_only -f expiry=six_months`;
-- Actions: solo azioni GitHub, token in sola lettura, approvazione obbligatoria per i workflow da fork.
-- I commit usano la mail anonima `7189387+SirAnderson@users.noreply.github.com` (config locale del repo):
-  il repo è pubblico, la mail personale non deve comparire.
+  rinnovato con
+  `gh api -X PUT repos/SirAnderson/ricettario-vault-bocchi/interaction-limits -f limit=collaborators_only -f expiry=six_months`;
+- Actions: solo azioni di GitHub, token in sola lettura, approvazione obbligatoria per i workflow da fork.
 
-## Note
+Il sito è visibile a chiunque abbia l'indirizzo (Pages è sempre pubblico); `noindex` e `robots.txt` lo tengono
+fuori dai motori di ricerca. Niente dati personali nelle ricette.
 
-- I preferiti stanno nel `localStorage` del browser: sono per dispositivo, non si sincronizzano.
-- Il sito ha `noindex` e `robots.txt` che blocca i motori di ricerca, ma l'indirizzo è raggiungibile da chiunque
-  lo conosca: niente dati personali nelle ricette.
-- Stile: ispirato ai manifesti retro-futuristici anni '30/'50, ma senza loghi o personaggi di Fallout/Vault-Tec:
-  il repo è pubblico, quindi **niente Vault Boy** (quello di GeekHome è di Bethesda, solo per uso privato).
-  La mascotte è il cuoco originale `img/cuoco.svg` (SVG animato con CSS interno: mestolo, saltello, occhiolino),
-  in testata e nello stato "Dispensa vuota".
+## Registro modifiche
+
+- 2026-12-06 — Primo sito: elenco con categorie, ricerca, filtri Bimby / preferiti / 30 min, ricetta a caso,
+  scheda con ingredienti e passi da spuntare, modalità cucina. Ricette: cotolette di pollo, patate lesse.
+- 2026-12-06 — Repo reso pubblico con GitHub Pages e protezioni; commit con mail anonima.
+- 2026-12-06 — Tolto il tema terminale; mascotte cuoco al posto del Vault Boy; piè di pagina ridotto.
+- 2026-12-06 — Versione compatta per smartphone; "Archivio" → "Indietro"; 🎲 accanto alla ricerca.
+- 2026-12-06 — Ingredienti in grassetto nel procedimento (`**...**`); avvisi a comparsa per preferiti e
+  modalità cucina; animazioni semplici (cambio pagina, pressione, stella, passi); ritorno alla posizione
+  nell'elenco. CLAUDE.md riscritto completo.

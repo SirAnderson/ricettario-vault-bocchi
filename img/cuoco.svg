@@ -3,7 +3,7 @@
     .linea { stroke: #1b2a3a; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
     #corpo { animation: saltello 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 100px 270px; }
     #braccio { animation: mestolo 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 134px 150px; }
-    #occhi { animation: occhiolino 5s steps(1) infinite; transform-box: view-box; transform-origin: 100px 108px; }
+    #occhi { animation: occhiolino 5s steps(1) infinite; transform-box: view-box; transform-origin: 100px 109px; }
     .lente { animation: luce 2.4s ease-in-out infinite; }
     @keyframes saltello { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) rotate(-1deg); } }
     @keyframes mestolo { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(10deg); } }
@@ -42,35 +42,40 @@
     <!-- fazzoletto al collo -->
     <path class="linea" d="M78 138 Q100 150 122 138 L106 160 L100 154 L94 160 Z" fill="#c0412a"/>
 
-    <!-- elmo da armatura atomica (disegno originale, senza stemmi) -->
+    <!-- elmo da armatura atomica in stile T-60 della Confraternita (disegno originale, senza stemmi) -->
     <!-- collare -->
-    <path class="linea" d="M62 140 Q100 127 138 140 L134 153 Q100 142 66 153 Z" fill="#5d6656"/>
-    <!-- filtri ai lati -->
-    <rect class="linea" x="50" y="110" width="17" height="27" rx="7" fill="#5d6656"/>
-    <rect class="linea" x="133" y="110" width="17" height="27" rx="7" fill="#5d6656"/>
-    <path d="M51 119 H66 M51 127 H66 M134 119 H149 M134 127 H149" stroke="#1b2a3a" stroke-width="2"/>
-    <!-- cupola -->
-    <path class="linea" d="M61 128 Q52 58 100 53 Q148 58 139 128 Q138 144 118 146 L82 146 Q62 144 61 128 Z" fill="#7f8a76"/>
-    <path d="M73 116 Q68 84 84 68" fill="none" stroke="#b7c1a8" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-    <!-- visiera della fronte -->
-    <path class="linea" d="M61 91 Q100 76 139 91 L138 100 Q100 87 62 100 Z" fill="#5d6656" stroke-width="3"/>
-    <circle cx="69" cy="93" r="2.2" fill="#1b2a3a"/><circle cx="131" cy="93" r="2.2" fill="#1b2a3a"/>
-    <circle cx="100" cy="84.5" r="2.2" fill="#1b2a3a"/>
-    <!-- oculari: si illuminano e ogni tanto "sbattono" -->
-    <circle class="linea" cx="84" cy="108" r="12.5" fill="#3d4439"/>
-    <circle class="linea" cx="116" cy="108" r="12.5" fill="#3d4439"/>
+    <path class="linea" d="M64 141 Q100 130 136 141 L132 153 Q100 143 68 153 Z" fill="#5f6859"/>
+    <!-- tubi corrugati dal muso alle spalle -->
+    <path d="M86 140 Q72 156 58 156 M114 140 Q128 156 142 156" fill="none" stroke="#1b2a3a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M86 140 Q72 156 58 156 M114 140 Q128 156 142 156" fill="none" stroke="#a7ae9c" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="2.5 2.2"/>
+    <!-- lampada sul lato destro e manopola a sinistra -->
+    <rect class="linea" x="132" y="62" width="15" height="20" rx="4" fill="#5f6859" transform="rotate(14 139 72)"/>
+    <ellipse class="linea" cx="143" cy="62" rx="7" ry="4" fill="#fff3c4" stroke-width="3" transform="rotate(14 143 62)"/>
+    <circle class="linea" cx="62" cy="70" r="5" fill="#5f6859" stroke-width="3"/>
+    <!-- guscio -->
+    <path class="linea" d="M59 98 Q57 58 100 54 Q143 58 141 98 L137 120 Q132 142 116 147 L84 147 Q68 142 63 120 Z" fill="#8c9586"/>
+    <path d="M68 112 Q63 82 80 66" fill="none" stroke="#c3cab7" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <!-- cresta centrale -->
+    <path class="linea" d="M93 58 L107 58 L106 88 L94 88 Z" fill="#a3ab9a" stroke-width="3"/>
+    <!-- fronte "arrabbiata" -->
+    <path class="linea" d="M60 86 L93 93 L100 89 L107 93 L140 86 L139 97 L107 104 L100 100 L93 104 L61 97 Z" fill="#5f6859" stroke-width="3.5"/>
+    <circle cx="67" cy="91.5" r="2.2" fill="#1b2a3a"/><circle cx="133" cy="91.5" r="2.2" fill="#1b2a3a"/>
+    <!-- oculari inclinati: si illuminano e ogni tanto "sbattono" -->
+    <path class="linea" d="M67 100 L95 106 L93 118 L72 115 Z" fill="#2f352c" stroke-width="3.5"/>
+    <path class="linea" d="M133 100 L105 106 L107 118 L128 115 Z" fill="#2f352c" stroke-width="3.5"/>
     <g id="occhi">
-      <circle class="lente" cx="84" cy="108" r="8" fill="#f2c14e"/>
-      <circle class="lente" cx="116" cy="108" r="8" fill="#f2c14e"/>
-      <path d="M79 105 Q81 101 86 101 M111 105 Q113 101 118 101" fill="none" stroke="#fffbe8" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="lente" d="M72 103.5 L91 107.5 L90 114.5 L75 112.5 Z" fill="#f2c14e"/>
+      <path class="lente" d="M128 103.5 L109 107.5 L110 114.5 L125 112.5 Z" fill="#f2c14e"/>
+      <path d="M75 106 L85 108 M125 106 L115 108" stroke="#fffbe8" stroke-width="2" stroke-linecap="round"/>
     </g>
-    <!-- tubi del respiratore -->
-    <path d="M89 134 Q74 142 66 130 M111 134 Q126 142 134 130" fill="none" stroke="#1b2a3a" stroke-width="8" stroke-linecap="round"/>
-    <path d="M89 134 Q74 142 66 130 M111 134 Q126 142 134 130" fill="none" stroke="#a9b39c" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 2.5"/>
-    <!-- respiratore -->
-    <path class="linea" d="M86 121 L114 121 L110 142 L90 142 Z" fill="#5d6656"/>
-    <path d="M89 126.5 H111 M90 131.5 H110 M91 136.5 H109" stroke="#1b2a3a" stroke-width="2"/>
-    <circle cx="66" cy="126" r="2" fill="#1b2a3a"/><circle cx="134" cy="126" r="2" fill="#1b2a3a"/>
+    <!-- scanalature a V sulle guance -->
+    <path d="M70 119 L86 141 M76 117 L90 136 M130 119 L114 141 M124 117 L110 136" fill="none" stroke="#1b2a3a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <!-- muso con il filtro tondo a raggi -->
+    <path class="linea" d="M88 117 L112 117 L116 143 L84 143 Z" fill="#7a8374" stroke-width="3.5"/>
+    <circle class="linea" cx="100" cy="131" r="11.5" fill="#5f6859" stroke-width="3.5"/>
+    <circle cx="100" cy="131" r="7.5" fill="#a3ab9a" stroke="#1b2a3a" stroke-width="2"/>
+    <path d="M100 123.5 V138.5 M93.5 127.2 L106.5 134.8 M93.5 134.8 L106.5 127.2" stroke="#1b2a3a" stroke-width="2"/>
+    <circle cx="100" cy="131" r="2.4" fill="#c0412a"/>
 
     <!-- cappello da cuoco, sopra l'elmo -->
     <g transform="translate(0 -12)">

@@ -1,7 +1,7 @@
 # Ricettario Vault Bocchi
 
-Sito statico (HTML, CSS, JS senza build) pubblicato con GitHub Pages dal ramo `main` del repo
-`SirAnderson/ricettario-vault-bocchi`. Non c'è pannello admin: le ricette le aggiunge Claude Code su richiesta
+Sito statico (HTML, CSS, JS senza build) pubblicato con GitHub Pages dal ramo `main` del repo **pubblico**
+`SirAnderson/ricettario-vault-bocchi`: **https://siranderson.github.io/ricettario-vault-bocchi/**. Non c'è pannello admin: le ricette le aggiunge Claude Code su richiesta
 dell'utente, modificando `data/ricette.json`. Lingua: italiano. "Vault" non si traduce mai ("rifugio" no).
 
 ## File
@@ -39,6 +39,17 @@ Per le ricette Bimby scrivi nei passi tempo / temperatura / velocità come sul B
 
 Dopo la modifica: `node strumenti/controlla.mjs`, commit (messaggio in italiano), `git push`. GitHub Pages
 pubblica da solo in circa un minuto.
+
+## Repo e protezioni (impostate il 2026-12-06)
+
+Solo l'utente (proprietario, nessun collaboratore) può fare push, merge e cambiare Pages. In più:
+- regola "Proteggi main": vietati cancellazione e force push su `main`;
+- Issues, Wiki, Projects, Discussions spenti;
+- limite interazioni "solo collaboratori" (nessun estraneo apre PR o commenta): **scade il 2027-06-06**, va
+  rinnovato con `gh api -X PUT repos/SirAnderson/ricettario-vault-bocchi/interaction-limits -f limit=collaborators_only -f expiry=six_months`;
+- Actions: solo azioni GitHub, token in sola lettura, approvazione obbligatoria per i workflow da fork.
+- I commit usano la mail anonima `7189387+SirAnderson@users.noreply.github.com` (config locale del repo):
+  il repo è pubblico, la mail personale non deve comparire.
 
 ## Note
 

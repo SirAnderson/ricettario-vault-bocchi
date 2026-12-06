@@ -59,7 +59,7 @@ riga finale `Co-Authored-By` di Claude.
 
 | File | Cosa contiene |
 |---|---|
-| `index.html` | Guscio: testata (cuoco + nome), `<main id="app">` riempito dal JS, piè di pagina. `noindex`. |
+| `index.html` | Guscio: simbolo SVG `#tappo` (tappo a corona dei preferiti), testata (cuoco + nome), `<main id="app">` riempito dal JS, piè di pagina. `noindex`. |
 | `js/app.js` | Tutto il sito: caricamento dati, instradamento, elenco e filtri, scheda ricetta, preferiti, modalità cucina, avvisi, animazioni. |
 | `css/stile.css` | Stile unico. Variabili colore/font in `:root`; stile telefono in `@media (max-width: 600px)`; animazioni nella sezione "animazioni". |
 | `data/ricette.json` | **Le ricette e le categorie.** L'unico file da toccare per aggiungere o correggere ricette. |
@@ -75,19 +75,22 @@ riga finale `Co-Authored-By` di Claude.
 
 - **Instradamento con l'hash**: `#/` = elenco, `#/ricetta/<id>` = scheda. Ogni ricetta ha quindi un link suo.
 - **Elenco**: ricerca (titolo, note, nomi degli ingredienti, senza accenti), categorie a biglietto (solo quelle
-  con almeno una ricetta, con il conteggio), filtro Bimby (Tutte / Bimby / No Bimby), ★ Preferiti, ⏱ ≤ 30 min,
+  con almeno una ricetta, con il conteggio), filtro Bimby (Tutte / Bimby / No Bimby), Preferiti (con il tappo), ⏱ ≤ 30 min,
   🎲 ricetta a caso (tra quelle filtrate). I filtri restano in memoria finché la pagina è aperta; tornando
   all'elenco si riparte dalla stessa posizione di scorrimento.
 - **Scheda ricetta**: tempo medio + nota, dosi, timbro Bimby (rosso) / Fornello (blu), ingredienti da spuntare,
   passi da spuntare, note. `**testo**` nel procedimento e nelle note diventa **grassetto** (funzione `conGrassetto`).
 - **Preferiti**: `localStorage` chiave `vb-preferiti` (array di id). Sono **per dispositivo**, non si sincronizzano.
+  L'icona è un **tappo a corona** (al posto delle stelle, richiesta dell'utente: "i tappi di Nuka Cola"), simbolo
+  SVG `#tappo` in `index.html` usato con `tappo(classe)` in `js/app.js`: grigio = non preferita, rosso = preferita
+  (classe `attiva` sul pulsante). Disegno originale, **senza logo né scritta Nuka-Cola** (marchio Bethesda).
 - **Modalità cucina** (🔆 Cucina): usa la Screen Wake Lock API per non far spegnere lo schermo mentre si cucina;
   si spegne cambiando pagina, si riprende tornando nell'app. Se il browser non la supporta o la nega, lo dice
   con un avviso (es. l'anteprima nel browser dell'app la nega sempre: si prova solo sul telefono, in HTTPS).
 - **Avvisi a comparsa** (`avviso(testo)`): striscia blu in basso per 2,6 s, per ogni azione che altrimenti non
   si vedrebbe (preferiti, modalità cucina).
 - **Animazioni** (semplici, disattivate con "riduci movimento"): la ricetta entra da destra, l'elenco torna da
-  sinistra, primo caricamento in dissolvenza; schede e pulsanti "affondano" quando si premono; la stella salta;
+  sinistra, primo caricamento in dissolvenza; schede e pulsanti "affondano" quando si premono; il tappo gira come una moneta;
   il numero del passo fa uno scatto quando si spunta; il 🎲 ruota.
 
 ## Dati: `data/ricette.json`
@@ -175,3 +178,4 @@ fuori dai motori di ricerca. Niente dati personali nelle ricette.
   aggiunti i dischi dorati ai lati.
 - 2026-12-06 — Numero di versione `?v=N` su CSS, JS e cuoco (`strumenti/versione.mjs`): il telefono mostrava ancora
   il cuoco vecchio per la cache di 10 minuti di GitHub Pages.
+- 2026-12-06 — Preferiti con il tappo a corona (stile tappi Nuka-Cola, senza marchio) al posto delle stelle.

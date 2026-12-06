@@ -11,6 +11,8 @@ let cucinaAttiva = false; // l'utente vuole lo schermo sempre acceso
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **testo** nel procedimento diventa grassetto (si usa per gli ingredienti)
 const conGrassetto = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// tappo a corona (simbolo #tappo in index.html): al posto delle stelle per i preferiti
+const tappo = (classe = '') => `<svg class="tappo ${classe}" aria-hidden="true" focusable="false"><use href="#tappo"/></svg>`;
 const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 function durata(min) {
@@ -22,7 +24,7 @@ function durata(min) {
 
 // avviso a comparsa in basso, per dire cosa è appena successo
 let timerAvviso;
-function avviso(testo) {
+function avviso(testo, conTappo = false) {
   let el = document.getElementById('avviso');
   if (!el) {
     el = document.createElement('div');
@@ -31,7 +33,7 @@ function avviso(testo) {
     el.setAttribute('role', 'status');
     document.body.append(el);
   }
-  el.textContent = testo;
+  el.innerHTML = (conTappo ? tappo('tappo-testo') + ' ' : '') + esc(testo);
   el.classList.remove('visibile');
   void el.offsetWidth; // fa ripartire l'animazione
   el.classList.add('visibile');
@@ -94,8 +96,8 @@ function scheda(r, p) {
           ${etichettaBimby(r, 'timbro-scheda')}
         </span>
       </a>
-      <button class="stella ${pref ? 'attiva' : ''}" type="button" data-pref="${esc(r.id)}"
-        aria-pressed="${pref}" aria-label="${pref ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}">★</button>
+      <button class="tasto-tappo ${pref ? 'attiva' : ''}" type="button" data-pref="${esc(r.id)}"
+        aria-pressed="${pref}" aria-label="${pref ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}">${tappo()}</button>
     </article>`;
 }
 
@@ -107,7 +109,7 @@ function disegnaElenco() {
   conteggio.textContent = elenco.length === 1 ? '1 ricetta' : `${elenco.length} ricette`;
   griglia.innerHTML = elenco.length
     ? elenco.map((r) => scheda(r, p)).join('')
-    : `<div class="vuoto"><img class="cuoco-piccolo" src="img/cuoco.svg?v=2" alt=""><p class="vuoto-titolo">Dispensa vuota</p><p>Nessuna ricetta con questi filtri.</p></div>`;
+    : `<div class="vuoto"><img class="cuoco-piccolo" src="img/cuoco.svg?v=3" alt=""><p class="vuoto-titolo">Dispensa vuota</p><p>Nessuna ricetta con questi filtri.</p></div>`;
 }
 
 function vistaHome() {
@@ -136,7 +138,7 @@ function vistaHome() {
           ${[['tutte', 'Tutte'], ['si', 'Bimby'], ['no', 'No Bimby']].map(([v, t]) =>
             `<button type="button" data-bimby="${v}" class="${filtri.bimby === v ? 'attivo' : ''}">${t}</button>`).join('')}
         </div>
-        <button type="button" class="leva ${filtri.preferiti ? 'attivo' : ''}" data-leva="preferiti">★ Preferiti</button>
+        <button type="button" class="leva ${filtri.preferiti ? 'attivo' : ''}" data-leva="preferiti">${tappo('tappo-testo')} Preferiti</button>
         <button type="button" class="leva ${filtri.rapide ? 'attivo' : ''}" data-leva="rapide" title="Pronte entro 30 minuti">⏱ ≤ 30 min</button>
       </div>
     </section>
@@ -188,8 +190,8 @@ function vistaRicetta(id) {
           ${r.dosi ? `<div class="dato"><span class="dato-nome">Dosi</span><span class="dato-valore">${esc(r.dosi)}</span></div>` : ''}
         </div>
         <div class="azioni">
-          <button type="button" class="pulsante stella-grande ${pref ? 'attiva' : ''}" data-pref="${esc(r.id)}" aria-pressed="${pref}">
-            <span class="icona-stella">${pref ? '★' : '☆'}</span> Preferita</button>
+          <button type="button" class="pulsante pulsante-preferita ${pref ? 'attiva' : ''}" data-pref="${esc(r.id)}" aria-pressed="${pref}">
+            ${tappo('tappo-testo')} Preferita</button>
           <button type="button" class="pulsante" id="cucina" aria-pressed="false" title="Modalità cucina: lo schermo resta acceso">🔆 Cucina</button>
           ${etichettaBimby(r, 'timbro-grande')}
         </div>
@@ -262,11 +264,9 @@ app.addEventListener('click', (e) => {
   const ora = cambiaPreferito(b.dataset.pref);
   b.classList.toggle('attiva', ora);
   b.setAttribute('aria-pressed', ora);
-  if (b.classList.contains('stella')) b.setAttribute('aria-label', ora ? 'Togli dai preferiti' : 'Aggiungi ai preferiti');
-  const icona = b.querySelector('.icona-stella');
-  if (icona) icona.textContent = ora ? '★' : '☆';
-  anima(icona || b, 'salto');
-  avviso(ora ? '★ Aggiunta ai preferiti' : 'Tolta dai preferiti');
+  if (b.classList.contains('tasto-tappo')) b.setAttribute('aria-label', ora ? 'Togli dai preferiti' : 'Aggiungi ai preferiti');
+  anima(b.querySelector('.tappo'), 'gira');
+  avviso(ora ? 'Aggiunta ai preferiti' : 'Tolta dai preferiti', ora);
   if (filtri.preferiti && app.querySelector('#griglia')) disegnaElenco();
 });
 

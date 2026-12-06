@@ -16,7 +16,7 @@
       "categoria": "secondi",
       "bimby": false,
       "tempo": 25,
-      "tempoNota": "cottura 10-15 minuti",
+      "tempoNota": "cottura 10-15 min",
       "dosi": "6 bistecche",
       "ingredienti": [
         { "q": "6", "nome": "bistecche (fettine) di pollo" },
@@ -42,7 +42,7 @@
       "categoria": "contorni",
       "bimby": false,
       "tempo": 35,
-      "tempoNota": "lessatura circa 20-25 minuti",
+      "tempoNota": "lessatura 20-25 min",
       "dosi": "500 g di patate",
       "ingredienti": [
         { "q": "500 g", "nome": "patate" },

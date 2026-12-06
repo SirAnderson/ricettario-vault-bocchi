@@ -13,6 +13,13 @@ dell'utente, modificando `data/ricette.json`. Lingua: italiano. "Vault" non si t
 - `strumenti/controlla.mjs` – controllo dei dati: `node strumenti/controlla.mjs` (va lanciato prima di ogni commit).
 - Anteprima locale: `.claude/launch.json` (server Python su `http://localhost:8642`).
 
+## Telefono prima di tutto
+
+Il sito si usa soprattutto dallo smartphone (stretto, ~375 px): tutto deve stare compatto in verticale, per
+vedere più informazioni possibile senza scorrere. Etichette e pulsanti brevi (una o due parole), righe di filtri
+che scorrono di lato invece di andare a capo, `tempoNota` breve (es. "cottura 10-15 min"). Ogni modifica
+grafica va provata a 375 px (stile per telefono in `@media (max-width: 600px)` di `css/stile.css`).
+
 ## Aggiungere una ricetta
 
 L'utente manda la ricetta come testo libero. Riscrivila in ordine senza inventare: se manca un dato (quantità,
@@ -26,7 +33,7 @@ vanno in `tempoNota` o `note`, non si perdono.
   "categoria": "secondi",                  // un id di "categorie"; se serve una categoria nuova, aggiungila lì
   "bimby": false,                          // true = ricetta Bimby (timbro rosso), false = Fornello
   "tempo": 25,                             // tempo medio totale in minuti (intero)
-  "tempoNota": "cottura 10-15 minuti",     // facoltativo
+  "tempoNota": "cottura 10-15 min",        // facoltativo, breve
   "dosi": "4 persone",                     // facoltativo
   "ingredienti": [ { "q": "500 g", "nome": "patate" }, { "q": "q.b.", "nome": "sale" } ],
   "procedimento": [ "Un passo per elemento.", "Frasi brevi, all'infinito." ],

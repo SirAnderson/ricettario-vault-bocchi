@@ -184,7 +184,19 @@ main:focus { outline: none; }
   font-family: var(--etichette); text-transform: uppercase; letter-spacing: .05em; font-size: .85rem;
 }
 .leva.attivo { background: var(--giallo); color: var(--inchiostro); }
-.leva-caso { margin-left: auto; background: var(--blu); color: var(--giallo); border-color: var(--blu); }
+
+.riga-ricerca { display: flex; gap: .5rem; }
+.campo-ricerca { flex: 1; min-width: 0; }
+.dado {
+  flex: none;
+  width: 3rem;
+  border: 2px solid var(--blu);
+  border-radius: var(--raggio);
+  background: var(--blu);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.dado:active { transform: rotate(-20deg); }
 
 /* ---------- elenco ---------- */
 .intestazione-elenco {
@@ -336,9 +348,9 @@ main:focus { outline: none; }
 .dato-nome { font-family: var(--etichette); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; color: var(--tenue); }
 .dato-valore { font-size: 1.25rem; font-weight: 700; }
 .dato-nota { font-size: .82rem; font-style: italic; color: var(--tenue); }
-.dato-timbro { margin-left: auto; padding-right: .5rem; }
 
-.azioni { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
+.azioni .timbro { margin-left: auto; margin-right: .3rem; }
 .pulsante {
   display: inline-flex; align-items: center; gap: .45rem;
   background: transparent;
@@ -372,7 +384,6 @@ main:focus { outline: none; }
   background: var(--blu);
   color: var(--giallo);
 }
-.aiuto { margin: -.5rem 0 .6rem; font-size: .8rem; font-style: italic; color: var(--tenue); }
 
 .ingredienti ul { list-style: none; margin: 0; padding: 0; }
 .ingredienti li { border-bottom: 1px dashed color-mix(in srgb, var(--bordo) 40%, transparent); }
@@ -436,17 +447,94 @@ main:focus { outline: none; }
 
 /* ---------- schermi piccoli ---------- */
 @media (max-width: 760px) {
-  body { font-size: 16px; }
-  .testata { padding-top: 1rem; }
-  .cuoco { position: relative; left: auto; bottom: auto; display: block; height: 120px; margin: 0 auto .4rem; }
   .ricetta-corpo { grid-template-columns: 1fr; }
-  .leva-caso { margin-left: 0; }
-  .dato-timbro { margin-left: 0; }
+}
+
+/* ---------- telefono: tutto compatto in verticale ---------- */
+@media (max-width: 600px) {
+  body { font-size: 16px; line-height: 1.45; }
+
+  /* testata bassa: cuoco a sinistra, nome a destra */
+  .testata {
+    display: flex; align-items: flex-end; justify-content: center; gap: .55rem;
+    padding: .55rem .7rem 0;
+    border-bottom-width: 4px;
+  }
+  .cuoco { position: relative; left: auto; bottom: -2px; height: 80px; flex: none; filter: drop-shadow(2px 2px 0 rgba(15, 31, 51, .55)); }
+  .marchio { align-items: flex-start; text-align: left; padding-bottom: .5rem; gap: 0; }
+  .marchio-sopra, .marchio-sotto { font-size: .56rem; letter-spacing: .16em; }
+  .marchio-nome { font-size: 2.15rem; padding: .05em 0 .12em; text-shadow: 2px 2px 0 var(--rosso), 4px 4px 0 #0f1f33; }
+
+  main { padding: .7rem .65rem 1.2rem; }
+
+  /* ricerca e filtri: righe che scorrono di lato invece di andare a capo */
+  .pannello-ricerca { padding: .55rem; gap: .45rem; box-shadow: 3px 3px 0 var(--inchiostro); }
+  .campo-ricerca input { padding: .42rem .65rem; font-size: 1rem; }
+  .biglietti, .interruttori {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -.55rem;
+    padding: 0 .55rem;
+  }
+  .biglietti::-webkit-scrollbar, .interruttori::-webkit-scrollbar { display: none; }
+  .biglietti { gap: .35rem; }
+  .biglietto { flex: none; font-size: .78rem; padding: .22rem .95rem; white-space: nowrap; }
+  .interruttori { gap: .35rem; }
+  .selettore { flex: none; }
+  .selettore button, .leva { flex: none; white-space: nowrap; font-size: .76rem; padding: .28rem .55rem; letter-spacing: .03em; }
+  .dado { width: 2.6rem; font-size: 1.2rem; }
+
+  .intestazione-elenco { margin: .9rem 0 .55rem; border-bottom-width: 3px; }
+  .intestazione-elenco h2 { font-size: 1.3rem; }
+  .conteggio { font-size: .75rem; }
+
+  /* schede basse, una per riga */
+  .griglia { grid-template-columns: 1fr; gap: .6rem; }
+  .scheda { box-shadow: 3px 3px 0 var(--inchiostro); }
+  .scheda:hover { transform: none; box-shadow: 3px 3px 0 var(--inchiostro); }
+  .scheda::before { inset: 3px; }
+  .scheda-link { min-height: 0; padding: .55rem .75rem .6rem; gap: .2rem; }
+  .scheda-cat { font-size: .66rem; }
+  .scheda-titolo { font-size: 1.15rem; padding-right: 1.6rem; }
+  .scheda-dati { font-size: .8rem; gap: .2rem .8rem; }
+  .stella { top: .2rem; right: .25rem; font-size: 1.35rem; }
+  .timbro { font-size: .68rem; padding: .26rem .45rem .22rem; letter-spacing: .1em; }
+
+  .vuoto { padding: 1.2rem .8rem; }
+  .cuoco-piccolo { height: 80px; }
+  .vuoto-titolo { font-size: 1.25rem; }
+
+  /* pagina ricetta */
+  .briciole { margin-bottom: .45rem; }
+  .ricetta-testa { padding: .65rem .8rem .7rem; box-shadow: 3px 3px 0 var(--inchiostro); }
+  .ricetta-cat { font-size: .7rem; }
+  .ricetta-testa h1 { font-size: 1.55rem; margin: .1rem 0 .45rem; }
+  .ricetta-dati { padding: .4rem 0; gap: .3rem 1.1rem; border-width: 1.5px 0; }
+  .dato-nome { font-size: .62rem; }
+  .dato-valore { font-size: 1rem; }
+  .dato-nota { font-size: .72rem; line-height: 1.3; }
+  .timbro-grande { font-size: .8rem; padding: .32rem .55rem .28rem; }
+  .azioni { margin-top: .55rem; gap: .4rem; }
+  .pulsante { padding: .28rem .6rem; font-size: .76rem; }
+
+  .ricetta-corpo { gap: .7rem; margin-top: .7rem; }
+  .riquadro { padding: .6rem .75rem .7rem; }
+  .riquadro h2 { font-size: .85rem; margin: -.6rem -.75rem .4rem; padding: .35rem .75rem; }
+  .ingredienti label { padding: .3rem 0; gap: .5rem; }
+  .procedimento ol { gap: .4rem; }
+  .passo { grid-template-columns: 1.75rem 1fr; gap: .55rem; padding: .1rem 0; font-size: .97rem; line-height: 1.45; }
+  .numero { width: 1.75rem; height: 1.75rem; font-size: .9rem; }
+  .passo[aria-pressed="true"] .numero::before { font-size: .9rem; }
+  .note { margin-top: .8rem; padding: .5rem .7rem; }
+  .protocollo { margin-top: .6rem; font-size: .62rem; }
+
+  .piede { padding: .5rem; font-size: .62rem; border-top-width: 1.5px; }
 }
 
 /* ---------- stampa ---------- */
 @media print {
-  .testata, .piede, .briciole, .azioni, .aiuto { display: none !important; }
+  .testata, .piede, .briciole, .azioni { display: none !important; }
   body { background: #fff; color: #000; }
   .ricetta-testa, .riquadro { box-shadow: none; }
   .ricetta-corpo { grid-template-columns: 1fr 1.7fr; }

@@ -88,10 +88,13 @@ function vistaHome() {
 
   app.innerHTML = `
     <section class="pannello-ricerca">
-      <label class="campo-ricerca">
-        <span class="sr">Cerca</span>
-        <input id="cerca" type="search" placeholder="Cerca una ricetta o un ingrediente…" value="${esc(filtri.testo)}" autocomplete="off">
-      </label>
+      <div class="riga-ricerca">
+        <label class="campo-ricerca">
+          <span class="sr">Cerca</span>
+          <input id="cerca" type="search" placeholder="Ricetta o ingrediente…" value="${esc(filtri.testo)}" autocomplete="off">
+        </label>
+        <button type="button" class="dado" id="a-caso" title="Cosa si mangia? Una ricetta a caso" aria-label="Una ricetta a caso">🎲</button>
+      </div>
       <div class="biglietti" role="group" aria-label="Categorie">
         <button type="button" class="biglietto ${!filtri.categoria ? 'attivo' : ''}" data-cat="">Tutte <b>${dati.ricette.length}</b></button>
         ${categorieUsate.map((c) => `
@@ -101,12 +104,11 @@ function vistaHome() {
       </div>
       <div class="interruttori">
         <div class="selettore" role="group" aria-label="Bimby">
-          ${[['tutte', 'Tutte'], ['si', 'Solo Bimby'], ['no', 'Senza Bimby']].map(([v, t]) =>
+          ${[['tutte', 'Tutte'], ['si', 'Bimby'], ['no', 'No Bimby']].map(([v, t]) =>
             `<button type="button" data-bimby="${v}" class="${filtri.bimby === v ? 'attivo' : ''}">${t}</button>`).join('')}
         </div>
         <button type="button" class="leva ${filtri.preferiti ? 'attivo' : ''}" data-leva="preferiti">★ Preferiti</button>
-        <button type="button" class="leva ${filtri.rapide ? 'attivo' : ''}" data-leva="rapide">⏱ Entro 30 min</button>
-        <button type="button" class="leva leva-caso" id="a-caso">🎲 Cosa si mangia?</button>
+        <button type="button" class="leva ${filtri.rapide ? 'attivo' : ''}" data-leva="rapide" title="Pronte entro 30 minuti">⏱ ≤ 30 min</button>
       </div>
     </section>
     <div class="intestazione-elenco">
@@ -146,7 +148,7 @@ function vistaRicetta(id) {
   const pref = preferiti().has(r.id);
 
   app.innerHTML = `
-    <nav class="briciole"><a href="#/">◂ Archivio</a></nav>
+    <nav class="briciole"><a href="#/">◂ Indietro</a></nav>
     <article class="ricetta">
       <header class="ricetta-testa">
         <div class="ricetta-cat">${esc(c.icona)} ${esc(c.nome)}</div>
@@ -155,19 +157,18 @@ function vistaRicetta(id) {
           <div class="dato"><span class="dato-nome">Tempo medio</span><span class="dato-valore">⏱ ${esc(durata(r.tempo))}</span>
             ${r.tempoNota ? `<span class="dato-nota">${esc(r.tempoNota)}</span>` : ''}</div>
           ${r.dosi ? `<div class="dato"><span class="dato-nome">Dosi</span><span class="dato-valore">${esc(r.dosi)}</span></div>` : ''}
-          <div class="dato dato-timbro">${etichettaBimby(r, 'timbro-grande')}</div>
         </div>
         <div class="azioni">
           <button type="button" class="pulsante stella-grande ${pref ? 'attiva' : ''}" data-pref="${esc(r.id)}" aria-pressed="${pref}">
-            ★ <span>${pref ? 'Nei preferiti' : 'Aggiungi ai preferiti'}</span></button>
-          ${'wakeLock' in navigator ? `<button type="button" class="pulsante" id="cucina" aria-pressed="false">🔆 <span>Modalità cucina</span></button>` : ''}
+            ★ Preferita</button>
+          ${'wakeLock' in navigator ? `<button type="button" class="pulsante" id="cucina" aria-pressed="false" title="Modalità cucina: lo schermo resta acceso">🔆 Cucina</button>` : ''}
+          ${etichettaBimby(r, 'timbro-grande')}
         </div>
       </header>
 
       <div class="ricetta-corpo">
         <section class="riquadro ingredienti">
           <h2>Ingredienti</h2>
-          <p class="aiuto">Tocca per spuntare</p>
           <ul>
             ${r.ingredienti.map((i, n) => `
               <li><label><input type="checkbox" data-ing="${n}">
@@ -212,7 +213,6 @@ function aggiornaCucina() {
   const b = app.querySelector('#cucina');
   if (!b) return;
   b.setAttribute('aria-pressed', cucinaAttiva);
-  b.querySelector('span').textContent = cucinaAttiva ? 'Schermo sempre acceso' : 'Modalità cucina';
 }
 
 // clic sulle stelle, in qualsiasi vista
@@ -223,9 +223,7 @@ app.addEventListener('click', (e) => {
   const ora = cambiaPreferito(b.dataset.pref);
   b.classList.toggle('attiva', ora);
   b.setAttribute('aria-pressed', ora);
-  const testo = b.querySelector('span');
-  if (testo) testo.textContent = ora ? 'Nei preferiti' : 'Aggiungi ai preferiti';
-  else b.setAttribute('aria-label', ora ? 'Togli dai preferiti' : 'Aggiungi ai preferiti');
+  if (b.classList.contains('stella')) b.setAttribute('aria-label', ora ? 'Togli dai preferiti' : 'Aggiungi ai preferiti');
   if (filtri.preferiti && app.querySelector('#griglia')) disegnaElenco();
 });
 
